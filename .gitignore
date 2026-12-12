@@ -1,0 +1,11 @@
+# The build source. Deliberately NOT deployed: events.py lists every event in
+# one place, so keeping it local is what makes each event reachable only
+# through its own link.
+source/
+
+# The previous audience-scoped sites, kept on disk for reference only.
+# Each of these folders contains more than one event.
+_archive/
+
+.DS_Store
+

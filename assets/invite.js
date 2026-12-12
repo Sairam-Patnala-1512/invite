@@ -1,0 +1,109 @@
+/* Shared runtime for the invitation pages.
+   Reads this page's events from window.EVENTS (nearest first) and their
+   artwork from window.SCENES, both set by the inline script in each page.
+   A page carrying more than one event gets a tab bar; a single-event page
+   drops it. Nothing here names an event -- every page downloads this file. */
+{
+const enc=encodeURIComponent,$=id=>document.getElementById(id);
+
+// Colours for the canvas petals and the generated garlands come from the
+// page theme, so every colour on the page lives in one place: the CSS.
+const _css = getComputedStyle(document.documentElement);
+const tok = (name, fallback) => _css.getPropertyValue(name).trim() || fallback;
+const tokList = (name, fallback) => tok(name, fallback).split(',').map(c => c.trim());
+
+const EVENTS = window.EVENTS, E = EVENTS[0], multi = EVENTS.length > 1;
+const cal = e => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(e.name + ' – ' + e.kind)}&dates=${e.ymd}T${e.st}00/${e.ymd}T${e.en}00&ctz=Asia/Kolkata&location=${enc(e.place)}`;
+const map = e => e.mapUrl || ('https://www.google.com/maps/search/?api=1&query=' + enc(e.mapq));
+const hasMap = e => !!(e.mapUrl || e.mapq);
+
+const panel = (e, i) => `<article class="ev t-${e.theme}" id="p-${e.theme}"${multi ? ` role="tabpanel" aria-labelledby="t-${e.theme}"` : ''}${i ? ' hidden' : ''}><svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${window.SCENES[e.theme]()}</svg><div class="body"><p class="tag">${e.date}</p><h3>${e.name}</h3><p class="kind">${e.kindHtml || e.kind}</p><div class="info"><div class="chip"><small>Date</small>${e.date}</div><div class="chip"><small>Time</small>${e.time}</div><div class="chip"><small>Venue</small>${e.place}</div></div><div class="btns">${hasMap(e) ? `<a class="btn solid" href="${map(e)}" target="_blank" rel="noopener">View location</a>` : ''}<a class="btn${hasMap(e) ? '' : ' solid'}" href="${cal(e)}" target="_blank" rel="noopener">Add to calendar</a></div></div></article>`;
+$('evList').innerHTML = EVENTS.map(panel).join('');
+
+const tabs = $('tabs');
+if (multi) {
+ tabs.innerHTML = EVENTS.map((e, i) => `<button class="tab" role="tab" id="t-${e.theme}" aria-controls="p-${e.theme}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}" style="--tb:${e.tb};--tf:${e.tf};--ts:${e.ts}">${e.tab}<small>${e.short}</small></button>`).join('');
+ const bs = [...tabs.children], ps = EVENTS.map(e => $('p-' + e.theme));
+ const pickTab = i => {bs.forEach((b, k) => {b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; ps[k].hidden = k !== i}); bs[i].focus({preventScroll: true})};
+ bs.forEach((b, i) => {
+  b.addEventListener('click', () => pickTab(i));
+  b.addEventListener('keydown', k => {
+   if (k.key === 'ArrowRight') pickTab((i + 1) % bs.length);
+   if (k.key === 'ArrowLeft') pickTab((i + bs.length - 1) % bs.length);
+  });
+ });
+} else tabs.remove();
+
+const m=$('mand');let s='';
+for(let i=0;i<24;i++){s+=`<ellipse rx="14" ry="44" transform="rotate(${i*15}) translate(0 -48)"/>`;}
+for(let i=0;i<12;i++){s+=`<ellipse rx="8" ry="22" transform="rotate(${i*30+15}) translate(0 -24)"/>`;}
+m.innerHTML=s+'<circle r="96"/><circle r="92"/><circle r="10"/>';
+
+const au=$('bg'),mu=$('music');let on=true;
+try{on=localStorage.getItem('inv-music')!=='off'}catch(e){}
+const paintMusic=()=>{mu.classList.toggle('off',!on);mu.setAttribute('aria-pressed',String(on))};paintMusic();
+const fadeIn=()=>{au.volume=0;let v=0;const iv=setInterval(()=>{v=Math.min(.45,v+.03);au.volume=v;if(v>=.45)clearInterval(iv)},150)};
+const startMusic=()=>{if(on)au.play().then(fadeIn).catch(()=>{})};
+mu.addEventListener('click',()=>{on=!on;try{localStorage.setItem('inv-music',on?'on':'off')}catch(e){}paintMusic();if(on){au.volume=.45;au.play().catch(()=>{})}else au.pause()});
+au.addEventListener('error',()=>{mu.hidden=true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(on&&au.currentTime>0)au.play().catch(()=>{})});
+
+const target=new Date(...E.start),pad=n=>String(n).padStart(2,'0');
+const tick=()=>{const t=Math.max(0,(target-new Date())/1000|0);
+ $('count').innerHTML=[[t/86400|0,'Days'],[(t%86400)/3600|0,'Hours'],[(t%3600)/60|0,'Minutes'],[t%60,'Seconds']].map(([v,l])=>`<div><b>${l==='Days'?v:pad(v)}</b><small>${l}</small></div>`).join('')};
+tick();const clock=setInterval(tick,1000);
+
+const garland=(w,sw)=>{let o='';const cols=tokList('--garland','#f6c92b,#f4a6cf,#ffffff,#c9a3dd,#f9d94a,#f7c6d4');
+ const leaf=tok('--garland-leaf','#6b9645'),stamen=tok('--garland-stamen','#d98a0f'),
+       bell=tok('--garland-bell','#d6b058'),clapper=tok('--garland-clapper','#8f6a20'),
+       string=tok('--garland-string','#e3c27a');const n=Math.ceil(w/sw),y0=16,yc=118;
+ const pt=(x0,x1,t)=>{const xm=(x0+x1)/2;return[(1-t)*(1-t)*x0+2*(1-t)*t*xm+t*t*x1,(1-t)*(1-t)*y0+2*(1-t)*t*yc+t*t*y0]};
+ for(let i=0;i<n;i++){const x0=i*sw,x1=x0+sw,xm=(x0+x1)/2;
+  o+=`<path d="M${x0} ${y0}Q${xm} ${yc} ${x1} ${y0}" fill="none" stroke="${leaf}" stroke-width="5" stroke-linecap="round"/>`;
+  for(let k=0;k<=20;k++){const[x,y]=pt(x0,x1,k/20);o+=`<circle cx="${x}" cy="${y}" r="${6.5+(k%3)}" fill="${cols[(i+k)%6]}"/><circle cx="${x}" cy="${y}" r="2.2" fill="${stamen}" opacity=".75"/>`}
+  [.3,.5,.7].forEach((t,j)=>{const[x,y]=pt(x0,x1,t),L=26+(j===1?18:0);
+   o+=`<g class="sway" style="transform-origin:${x}px ${y}px;animation-delay:${(i+j)*.4}s"><line x1="${x}" y1="${y}" x2="${x}" y2="${y+L}" stroke="${string}" stroke-width="1.6"/>`;
+   for(let q=1;q<=3;q++){const fy=y+q*L/3.4,fr=4.4+(q%2)*1.2,fc=cols[(i+j+q)%cols.length];
+    o+=`<circle cx="${x}" cy="${fy}" r="${fr}" fill="${fc}"/><circle cx="${x}" cy="${fy}" r="1.5" fill="${stamen}" opacity=".75"/>`}
+   o+=`<path d="M${x-5} ${y+L}h10l3 11h-16z" fill="${bell}"/><circle cx="${x}" cy="${y+L+12}" r="2.4" fill="${clapper}"/></g>`})}
+ return o};
+$('toran').innerHTML=garland(800,160);$('swag').innerHTML=garland(800,160);
+const sparkle=(host,n)=>{for(let i=0;i<n;i++){const s=document.createElement('i');s.className='sp tw';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;transform:scale(${.5+Math.random()})`;host.appendChild(s)}};
+document.querySelectorAll('#doors .d').forEach(d=>sparkle(d,22));
+const sparkN=parseInt(tok('--spark-n','0'),10)||0;
+if(sparkN)sparkle(document.querySelector('.hero'),sparkN);
+const doors=$('doors');
+const open=()=>{doors.classList.add('open');document.body.classList.add('go');startMusic();setTimeout(()=>doors.remove(),2100);startPetals()};
+doors.addEventListener('click',open,{once:true});
+$('openBtn').focus({preventScroll:true});
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('petals'),cx=cv.getContext('2d');let P=[],W,H;
+const size=()=>{W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'};
+const cols=tokList('--petals','#e9a7bf,#b9a6dc,#f0bfa0,#a8c4e6');
+let tipCol=tok('--petal-tip','#fff1f6');
+function startPetals(){if(reduce)return;size();addEventListener('resize',size);const dp=devicePixelRatio;
+ P=Array.from({length:30},(_,i)=>({x:Math.random()*W,y:Math.random()*-H,r:(7+Math.random()*7)*dp,v:.45+Math.random()*1,a:Math.random()*6,s:.008+Math.random()*.018,im:null,c:cols[i%4]}));
+ const step=()=>{cx.clearRect(0,0,W,H);for(const p of P){p.y+=p.v*dp;p.a+=p.s;p.x+=Math.sin(p.a)*.7*dp;if(p.y>H+40){p.y=-40;p.x=Math.random()*W}
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=.85;
+  if(p.im&&p.im.complete)cx.drawImage(p.im,-p.r,-p.r,p.r*2,p.r*2);
+  else{const g=cx.createLinearGradient(0,-p.r,0,p.r);g.addColorStop(0,tipCol);g.addColorStop(1,p.c);cx.fillStyle=g;cx.beginPath();cx.moveTo(0,-p.r);cx.bezierCurveTo(p.r*.9,-p.r*.4,p.r*.6,p.r*.8,0,p.r);cx.bezierCurveTo(-p.r*.6,p.r*.8,-p.r*.9,-p.r*.4,0,-p.r);cx.fill()}
+  cx.restore()}
+  requestAnimationFrame(step)};step()}
+
+// Demo hook: lets the palette picker repaint generated artwork after a theme
+// change, instead of reloading and replaying the entrance. Nothing in the
+// shipped page calls it.
+window.__repaintTheme=()=>{
+ const t=$('toran');if(t)t.innerHTML=garland(800,160);
+ const w=$('swag');if(w)w.innerHTML=garland(800,160);
+ const nc=tokList('--petals','');tipCol=tok('--petal-tip','#fff1f6');
+ if(nc.length&&nc[0])P.forEach((p,i)=>p.c=nc[i%nc.length]);
+ document.querySelectorAll('.hero .sp').forEach(e=>e.remove());
+ const n=parseInt(tok('--spark-n','0'),10)||0;
+ if(n)sparkle(document.querySelector('.hero'),n);
+};
+}
