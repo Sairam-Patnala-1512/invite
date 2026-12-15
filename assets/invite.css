@@ -254,6 +254,39 @@ h2 {
 #doors.open .toran-photo {
   opacity: 0;
 }
+@media (min-width: 1024px) {
+  html[data-event="amber"] #doors::before,
+  html[data-event="amber"] #doors::after,
+  html[data-event="amber"] .hero::before,
+  html[data-event="amber"] .hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    height: clamp(110px, 24vw, 170px);
+    background: url("toran-haldi.webp") repeat-x top left / auto 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  html[data-event="amber"] #doors::before,
+  html[data-event="amber"] #doors::after {
+    width: calc((100% - 680px) / 2);
+  }
+  html[data-event="amber"] #doors::before,
+  html[data-event="amber"] .hero::before {
+    left: 0;
+    background-position: right top;
+  }
+  html[data-event="amber"] #doors::after,
+  html[data-event="amber"] .hero::after {
+    right: 0;
+    background-position: left top;
+  }
+  html[data-event="amber"] .hero::before,
+  html[data-event="amber"] .hero::after {
+    height: var(--swag-h);
+    width: calc((100% - 600px) / 2);
+  }
+}
 .sp {
   position: absolute;
   width: 5px;
@@ -567,8 +600,13 @@ body.go .st {
 .cd {
   background: linear-gradient(90deg, var(--blush), var(--lav), var(--blush));
 }
+.cd .reveal {
+  position: relative;
+  z-index: 1;
+}
 .cd .rg {
   position: absolute;
+  z-index: 0;
   width: 60px;
   height: auto;
   aspect-ratio: 1;

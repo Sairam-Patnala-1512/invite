@@ -73,7 +73,18 @@ document.querySelectorAll('#doors .d').forEach(d=>sparkle(d,22));
 const sparkN=parseInt(tok('--spark-n','0'),10)||0;
 if(sparkN)sparkle(document.querySelector('.hero'),sparkN);
 const doors=$('doors');
-const open=()=>{doors.classList.add('open');document.body.classList.add('go');startMusic();setTimeout(()=>doors.remove(),2100);startPetals()};
+const startAutoScroll=()=>{
+ if(document.documentElement.dataset.event!=='amber')return;
+ const root=document.documentElement,scroller=document.scrollingElement||root,oldBehavior=root.style.scrollBehavior;
+ root.style.scrollBehavior='auto';
+ let frame,active=true;
+ const stop=()=>{if(!active)return;active=false;cancelAnimationFrame(frame);root.style.scrollBehavior=oldBehavior;['wheel','touchstart','pointerdown','keydown'].forEach(e=>removeEventListener(e,stop))};
+ ['wheel','touchstart','pointerdown','keydown'].forEach(e=>addEventListener(e,stop,{once:true,passive:true}));
+ const start=performance.now(),from=scroller.scrollTop,duration=45000;
+ const step=now=>{if(!active)return;const progress=Math.min(1,(now-start)/duration),height=Math.max(scroller.scrollHeight,document.body.scrollHeight),to=Math.max(0,height-innerHeight);scroller.scrollTop=from+(to-from)*progress;if(progress<1)frame=requestAnimationFrame(step);else stop()};
+ frame=requestAnimationFrame(step);
+};
+const open=()=>{doors.classList.add('open');document.body.classList.add('go');startMusic();setTimeout(()=>{doors.remove();startAutoScroll()},2100);startPetals()};
 doors.addEventListener('click',open,{once:true});
 $('openBtn').focus({preventScroll:true});
 
