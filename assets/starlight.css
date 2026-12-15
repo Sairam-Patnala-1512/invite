@@ -1,0 +1,748 @@
+/* Sangeet-only art direction. This file is loaded by starlight/index.html. */
+html[data-event="night"] {
+  --bg: #090815;
+  --bg-grad: #090815;
+  --ink: #f7f2ff;
+  --soft: #b4accb;
+  --gold: #ffd66e;
+  --blush: #181126;
+  --lav: #15102b;
+  --mint: #0e1624;
+  --peach: #211126;
+  --card: #171426ed;
+  --line-faint: #ff6dc22c;
+  --line-soft: #ff6dc25c;
+  --line-mid: #a77aff9c;
+  --line-strong: #76e8ffcc;
+  --door-1: #1e103b;
+  --door-2: #080c1e;
+  --door-glow: #9d42ff66;
+  --seal-ink: #ffe07e;
+  --seal-ring: #171126;
+  --seal-nm: #fff7ff;
+  --name-1: #fff5d7;
+  --sp-5: clamp(30px, 5vw, 52px);
+  --sp-6: clamp(42px, 7vw, 72px);
+  --sp-7: clamp(58px, 9vw, 112px);
+  color-scheme: dark;
+}
+
+html[data-event="night"] body {
+  background:
+    radial-gradient(ellipse at 10% 12%, #7926b926, transparent 34rem),
+    radial-gradient(ellipse at 90% 36%, #0d9bc21c, transparent 32rem),
+    #090815;
+  color: var(--ink);
+}
+
+html[data-event="night"] h1,
+html[data-event="night"] h2,
+html[data-event="night"] h3 {
+  color: var(--ink);
+}
+
+/* Turn the entrance into a pair of illuminated club doors. */
+html[data-event="night"] #toran,
+html[data-event="night"] .swag,
+html[data-event="night"] .mandala {
+  display: none;
+}
+
+html[data-event="night"] #doors .d {
+  background:
+    radial-gradient(ellipse at 50% 0%, #b346e937, transparent 55%),
+    linear-gradient(145deg, #24103b 0%, #100c27 56%, #07141e 100%);
+}
+
+html[data-event="night"] #doors .d::before {
+  background-image:
+    linear-gradient(90deg, #f765d225 1px, transparent 1px),
+    linear-gradient(#74eaff15 1px, transparent 1px);
+  background-size: 54px 54px;
+  -webkit-mask: linear-gradient(#000, #0000 92%);
+  mask: linear-gradient(#000, #0000 92%);
+}
+
+html[data-event="night"] #doors .d::after {
+  border: 1px solid #c07cff8c;
+  border-radius: 34px 34px 10px 10px;
+  box-shadow:
+    inset 0 0 0 8px #a34cff0a,
+    inset 0 0 0 9px #70eaff38,
+    0 0 28px #a54cff24;
+}
+
+html[data-event="night"] #doors .l::after {
+  border-right-color: #ff69c96e;
+}
+
+html[data-event="night"] #doors .r::after {
+  border-left-color: #6deaff6e;
+}
+
+html[data-event="night"] #doors .seal {
+  top: 50%;
+}
+
+html[data-event="night"] .seal .inv {
+  margin-bottom: 56px;
+  color: #ffe49a;
+  font-size: clamp(38px, 9vw, 52px);
+  text-shadow: 0 0 24px #ff70d866;
+}
+
+html[data-event="night"] .seal .ring {
+  width: 172px;
+  height: 172px;
+  background: #0b0919;
+  border: 1px solid #342a48;
+  box-shadow: inset 0 0 0 1px #171126;
+  animation: sangeet-pulse 3.2s ease-in-out infinite alternate;
+}
+
+html[data-event="night"] .seal .ring .sangeet-symbol {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: min(132px, calc(100% - 28px));
+  height: min(132px, calc(100% - 28px));
+  object-fit: contain;
+  filter: none;
+}
+
+html[data-event="night"] .seal .ring::after {
+  content: none;
+}
+
+html[data-event="night"] .seal .h1 {
+  border-color: #ff6dc2;
+  filter: none;
+}
+
+html[data-event="night"] .seal .h2 {
+  border-color: #70eaff;
+  filter: none;
+}
+
+html[data-event="night"] .seal .nm {
+  margin-top: 56px;
+  color: #fff;
+  text-shadow: 0 0 18px #b34eff;
+}
+
+html[data-event="night"] .seal button {
+  margin-top: 20px;
+  min-height: 52px;
+  color: #120d25;
+  font-weight: 600;
+  background: linear-gradient(100deg, #ffe17f, #ff9aca 56%, #9defff);
+  border: 0;
+  box-shadow: 0 0 24px #dc5bda65;
+}
+
+/* Sangeet poster hero: colored beams, bold names, and an equalizer mark. */
+html[data-event="night"] .hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 110%, #7627aa4d, transparent 46%),
+    radial-gradient(ellipse at 14% 8%, #f13b9d29, transparent 32%),
+    radial-gradient(ellipse at 88% 18%, #31b9dc25, transparent 32%),
+    linear-gradient(160deg, #0b0919, #17102d 56%, #090c18);
+  padding-top: max(132px, 18.75vw);
+  padding-bottom: clamp(48px, 8vh, 86px);
+}
+
+html[data-event="night"] .light-toran {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+html[data-event="night"] .hero::before {
+  content: "";
+  position: absolute;
+  inset: -25% -20% 25%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(112deg, transparent 27%, #f34ab52b 39%, transparent 51%),
+    linear-gradient(72deg, transparent 49%, #42d8ff23 61%, transparent 73%);
+  filter: blur(18px);
+  animation: sangeet-lights 12s ease-in-out infinite alternate;
+}
+
+html[data-event="night"] .hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  width: min(850px, 110vw);
+  height: 210px;
+  z-index: 0;
+  pointer-events: none;
+  translate: -50% 0;
+  background: radial-gradient(ellipse, #9d3dff22, transparent 68%);
+}
+
+html[data-event="night"] .hero .frame {
+  inset: 18px;
+  border: 1px solid #ff71cc42;
+  border-radius: 28px;
+  box-shadow: inset 0 0 55px #8d39ff0b, 0 0 32px #a03cff14;
+}
+
+html[data-event="night"] .hero .frame::after {
+  inset: 7px;
+  border: 1px solid #67e5ff20;
+  border-radius: 21px;
+}
+
+html[data-event="night"] .hero .inner {
+  max-width: 940px;
+}
+
+html[data-event="night"] .sangeet-kicker {
+  margin: 0 auto 16px;
+  color: #ff91d4;
+  font: 600 13px/1.3 Jost, sans-serif;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+html[data-event="night"] .sangeet-kicker span {
+  color: #ffe17c;
+  padding: 0 8px;
+}
+
+html[data-event="night"] .sound-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 62px;
+  margin: 0 auto 22px;
+  color: #ffe17c;
+}
+
+html[data-event="night"] .sound-mark i {
+  width: 4px;
+  height: 16px;
+  border-radius: 99px;
+  background: linear-gradient(#8ceeff, #ff69cb);
+  box-shadow: 0 0 12px #55dcff77;
+  animation: equalize .8s ease-in-out infinite alternate;
+}
+
+html[data-event="night"] .sound-mark i:nth-child(2),
+html[data-event="night"] .sound-mark i:nth-child(6) { height: 30px; animation-delay: -.5s; }
+html[data-event="night"] .sound-mark i:nth-child(3),
+html[data-event="night"] .sound-mark i:nth-child(5) { height: 43px; animation-delay: -.2s; }
+html[data-event="night"] .sound-mark i:nth-child(4) { height: 54px; animation-delay: -.7s; }
+
+html[data-event="night"] .sound-mark b {
+  margin-left: 12px;
+  font: 600 35px/1 "Cormorant Garamond", serif;
+  text-shadow: 0 0 20px #ff65c7;
+}
+
+html[data-event="night"] .hero .lead {
+  max-width: 35em;
+  margin: clamp(24px, 4svh, 36px) auto 18px;
+  color: #ccc4df;
+  font-size: clamp(16px, 2vw, 20px);
+}
+
+html[data-event="night"] .hero h1 {
+  gap: 0;
+  margin-top: 30px;
+}
+
+html[data-event="night"] .hero h1 .n {
+  color: #fff7e5;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(42px, 8.4vw, 88px);
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: .015em;
+  text-shadow: 0 5px 34px #e652bb30;
+  text-transform: none;
+}
+
+html[data-event="night"] .hero h1 .n i {
+  color: #ff90d5;
+}
+
+html[data-event="night"] .hero h1 .c {
+  margin-top: 14px;
+  color: #d2c8e5;
+  font: 500 clamp(16px, 2.6vw, 23px)/1.3 Jost, sans-serif;
+  letter-spacing: .045em;
+}
+
+html[data-event="night"] .hero h1 .sep {
+  margin: 27px 0 23px;
+  color: #ffe17c;
+  font-size: 20px;
+  text-shadow: 0 0 18px #ffdf68;
+}
+
+html[data-event="night"] .hero .dates {
+  display: flex;
+  width: fit-content;
+  max-width: min(760px, 90vw);
+  margin-top: 32px;
+  color: #fff;
+  background: #171126bb;
+  border: 1px solid #bd6cff85;
+  border-radius: 18px;
+  box-shadow: 0 0 34px #a34cff26, inset 0 0 26px #a34cff0a;
+  font: 600 clamp(16px, 2.5vw, 21px) Jost, sans-serif;
+}
+
+html[data-event="night"] .hero .dates span {
+  color: #ff8bd2 !important;
+}
+
+html[data-event="night"] .hero .hero-sub {
+  margin-top: 29px;
+  color: #8deaff;
+  font: 600 13px/1.4 Jost, sans-serif;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+
+html[data-event="night"] .hero .hero-sub i {
+  color: #ff8dd4;
+  padding: 0 5px;
+  font-style: normal;
+}
+
+html[data-event="night"] .scroll-cue {
+  margin-top: 46px;
+  color: #b8acd2;
+  letter-spacing: .06em;
+}
+
+html[data-event="night"] .scroll-cue span {
+  background: linear-gradient(#ff76ce, #70eaff);
+  box-shadow: 0 0 14px #ff65c7a6;
+}
+
+/* Countdown as a dark lounge marquee. */
+html[data-event="night"] .cd {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% -20%, #8f37bc32, transparent 62%),
+    linear-gradient(180deg, #100d20, #0a0b16);
+  border-top: 1px solid #9a51cb35;
+  border-bottom: 1px solid #44b7d32c;
+}
+
+html[data-event="night"] .cd .rg {
+  display: none;
+}
+
+html[data-event="night"] .cd .reveal {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-event="night"] .cd h2 {
+  margin-top: 6px;
+  color: #f7f2ff;
+}
+
+html[data-event="night"] .count div {
+  background: linear-gradient(145deg, #201531, #111421);
+  border: 1px solid #a54eea66;
+  border-radius: 20px;
+  box-shadow: 0 12px 34px #0007, inset 0 0 22px #a646ff12;
+}
+
+html[data-event="night"] .count b {
+  color: #ffe17c;
+  text-shadow: 0 0 22px #ffcb5d40;
+}
+
+html[data-event="night"] .count small {
+  color: #c2bad7;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* Keep the party language and lighting through the event details. */
+html[data-event="night"] #events {
+  background:
+    radial-gradient(ellipse at 8% 10%, #ed49a413, transparent 36rem),
+    radial-gradient(ellipse at 94% 28%, #30c9e610, transparent 32rem),
+    #0b0b17;
+}
+
+html[data-event="night"] #events .center > .script {
+  color: #ff8dd2 !important;
+}
+
+html[data-event="night"] #events .center h2 {
+  margin-top: 4px;
+  font-size: clamp(38px, 6vw, 58px);
+}
+
+html[data-event="night"] .party-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 26px auto 12px;
+}
+
+html[data-event="night"] .party-divider i {
+  width: clamp(58px, 10vw, 120px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff79ce);
+}
+
+html[data-event="night"] .party-divider i:last-child {
+  background: linear-gradient(90deg, #72eaff, transparent);
+}
+
+html[data-event="night"] .party-divider span {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  color: #ffe17c;
+  font: 600 30px/1 "Cormorant Garamond", serif;
+  border: 1px solid #f5a3dc66;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #29183d, #15182a);
+  box-shadow: 0 0 22px #c843d638;
+  rotate: -8deg;
+}
+
+html[data-event="night"] .tabs {
+  gap: 10px;
+}
+
+html[data-event="night"] .tab {
+  min-height: 58px;
+  border: 1px solid #8f66ae8c;
+  background: #131221;
+  color: #f7efff;
+  box-shadow: 0 8px 24px #0004;
+  font: 600 16px/1.15 Jost, sans-serif;
+}
+
+html[data-event="night"] .tab small {
+  color: #bdb2d2;
+}
+
+html[data-event="night"] .tab[aria-selected="true"] {
+  color: #100c20;
+  background: linear-gradient(105deg, #ff8bd3, #d18cff 52%, #85eaff);
+  border-color: transparent;
+  box-shadow: 0 0 24px #e14bc95c;
+}
+
+html[data-event="night"] #evList {
+  margin-top: 28px;
+}
+
+html[data-event="night"] #evList .ev {
+  border: 1px solid #a94fdb70;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #6830a22b, transparent 46%),
+    linear-gradient(150deg, #1a1429, #10131f 70%);
+  color: #f8f3ff;
+  box-shadow: 0 28px 80px #0008, 0 0 42px #a84dea18;
+}
+
+html[data-event="night"] #evList .scene {
+  height: clamp(250px, 40vw, 450px);
+  filter: saturate(1.12) contrast(1.04);
+}
+
+html[data-event="night"] #evList .ev .body {
+  padding: clamp(28px, 5vw, 52px);
+}
+
+html[data-event="night"] #evList .ev .tag {
+  color: #a5f2ff;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+html[data-event="night"] #evList .ev h3 {
+  color: #ff9bd8;
+  text-shadow: 0 0 30px #d744a733;
+}
+
+html[data-event="night"] #evList .ev .kind {
+  color: #f7f0ff;
+}
+
+html[data-event="night"] #evList .info {
+  gap: 12px;
+}
+
+html[data-event="night"] #evList .chip {
+  border: 1px solid #9f67c570;
+  border-radius: 16px;
+  background: #0b0d19a8;
+  color: #f4edff;
+}
+
+html[data-event="night"] #evList .chip small {
+  color: #9beaff;
+}
+
+html[data-event="night"] #evList .chip-action {
+  color: #ff9bd8;
+  border-color: #804f9b70;
+}
+
+html[data-event="night"] footer {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, #7834a42e, transparent 54%),
+    #090a15;
+  border-top: 1px solid #63d5e82b;
+}
+
+html[data-event="night"] footer .script {
+  color: #ffe17c !important;
+}
+
+html[data-event="night"] .family-names p {
+  color: #e6def5;
+}
+
+html[data-event="night"] .record-mark {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 24px;
+  place-items: center;
+  color: #ffe17c;
+  font: 600 25px/1 "Cormorant Garamond", serif;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #ff83d6 0 5px, #21142e 6px 13px, transparent 14px),
+    repeating-radial-gradient(circle, #30253f 0 2px, #121421 3px 6px);
+  border: 1px solid #ff87d366;
+  box-shadow: 0 0 30px #c94ce655;
+}
+
+html[data-event="night"] .modeBtn {
+  color: #ffe17c;
+  border-color: #e284d083;
+  background: #151126e8;
+  box-shadow: 0 8px 28px #0008, 0 0 18px #a842d733;
+}
+
+html[data-event="night"] #petals {
+  display: none;
+}
+
+html[data-event="night"] #snow {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* A Sangeet stage reveal replaces the ceremonial hinged-door entrance. */
+html[data-event="night"] #doors {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 54%, #24143e 0%, #100c20 42%, #070812 82%);
+}
+
+html[data-event="night"] #doors::before {
+  content: "";
+  position: absolute;
+  inset: -35% -15% 16%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(108deg, transparent 29%, #ff54c834 42%, transparent 54%),
+    linear-gradient(72deg, transparent 46%, #53dfff30 59%, transparent 73%),
+    radial-gradient(ellipse at 50% 0%, #bd4aff45, transparent 60%);
+  filter: blur(20px);
+  transform-origin: 50% 0;
+  animation: stage-sweep 8s ease-in-out infinite alternate;
+}
+
+html[data-event="night"] #doors::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  height: 32%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 100%, #d951ff28, transparent 68%);
+}
+
+html[data-event="night"] #doors .d {
+  z-index: 1;
+  background:
+    linear-gradient(90deg, #100a1d 0%, #351344 10%, #180e2b 23%, #4a1852 36%, #21102f 52%, #411349 69%, #180d29 84%, #2a103d 94%, #100a1d 100%);
+  box-shadow: inset 0 0 44px #05040b99;
+  transition:
+    transform 2.1s cubic-bezier(.72, 0, .2, 1),
+    opacity 1.7s ease;
+}
+
+html[data-event="night"] #doors .d::before {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 28px, #fff1 29px 31px, transparent 32px 54px),
+    linear-gradient(90deg, #0006, transparent 14%, #fff1 24%, transparent 42%, #0004 68%, transparent 84%, #0005);
+  background-size: auto;
+  -webkit-mask: none;
+  mask: none;
+  opacity: .8;
+}
+
+html[data-event="night"] #doors .d::after {
+  inset: 0;
+  width: 15px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(90deg, transparent, #ff78d555, #ffe18b44, transparent);
+}
+
+html[data-event="night"] #doors .l::after {
+  right: 0;
+  left: auto;
+}
+
+html[data-event="night"] #doors .r::after {
+  left: 0;
+  right: auto;
+  background: linear-gradient(90deg, transparent, #7ceaff55, #d08aff44, transparent);
+}
+
+html[data-event="night"] #doors.open .l {
+  transform: translateX(-102%);
+  opacity: 0;
+}
+
+html[data-event="night"] #doors.open .r {
+  transform: translateX(102%);
+  opacity: 0;
+}
+
+html[data-event="night"] #doors.open::before {
+  animation-duration: 1.4s;
+  opacity: 1;
+}
+
+html[data-event="night"] .entry-equalizer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  margin: 22px auto 0;
+}
+
+html[data-event="night"] .entry-equalizer i {
+  width: 4px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(#8ceeff, #ff69cb);
+  box-shadow: 0 0 10px #55dcff77;
+  animation: equalize .72s ease-in-out infinite alternate;
+}
+
+html[data-event="night"] .entry-equalizer i:nth-child(2),
+html[data-event="night"] .entry-equalizer i:nth-child(6) { height: 19px; animation-delay: -.4s; }
+html[data-event="night"] .entry-equalizer i:nth-child(3),
+html[data-event="night"] .entry-equalizer i:nth-child(5) { height: 26px; animation-delay: -.2s; }
+html[data-event="night"] .entry-equalizer i:nth-child(4) { height: 16px; animation-delay: -.6s; }
+
+html[data-event="night"] .seal button {
+  margin-top: 10px;
+}
+
+@keyframes stage-sweep {
+  to { transform: translateX(5%) rotate(-5deg); filter: blur(24px) hue-rotate(28deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-event="night"] #doors::before,
+  html[data-event="night"] .entry-equalizer i {
+    animation: none !important;
+  }
+}
+
+@keyframes equalize {
+  to { transform: scaleY(.4); opacity: .65; }
+}
+
+@keyframes sangeet-ball {
+  to { filter: hue-rotate(30deg); transform: rotate(7deg); }
+}
+
+@keyframes sangeet-pulse {
+  from {
+    transform: scale(1);
+    box-shadow: inset 0 0 0 1px #171126, 0 0 0 0 #342a4800;
+  }
+  to {
+    transform: scale(1.035);
+    box-shadow: inset 0 0 0 1px #211934, 0 0 0 3px #342a48;
+  }
+}
+
+@keyframes sangeet-lights {
+  to { transform: translateX(5%) rotate(-4deg); opacity: .62; }
+}
+
+@media (max-width: 600px) {
+  html[data-event="night"] .hero {
+    padding-top: 132px;
+    padding-bottom: 50px;
+  }
+
+  html[data-event="night"] .hero .frame {
+    inset: 10px;
+    border-radius: 21px;
+  }
+
+  html[data-event="night"] .hero .dates {
+    border-radius: 16px;
+    line-height: 1.45;
+  }
+
+  html[data-event="night"] .seal .ring {
+    width: 152px;
+    height: 152px;
+  }
+
+  html[data-event="night"] .seal .inv {
+    margin-bottom: 46px;
+  }
+
+  html[data-event="night"] .seal .nm {
+    margin-top: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-event="night"] *,
+  html[data-event="night"] *::before,
+  html[data-event="night"] *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
