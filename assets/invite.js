@@ -13,6 +13,16 @@ const tok = (name, fallback) => _css.getPropertyValue(name).trim() || fallback;
 const tokList = (name, fallback) => tok(name, fallback).split(',').map(c => c.trim());
 
 const EVENTS = window.EVENTS, E = EVENTS[0], multi = EVENTS.length > 1;
+const resetEntry = ['amber','night'].includes(document.documentElement.dataset.event);
+const returnToTop = () => {
+ if (!resetEntry) return;
+ const root=document.documentElement,old=root.style.scrollBehavior;
+ root.style.scrollBehavior='auto';
+ (document.scrollingElement||root).scrollTop=0;
+ window.scrollTo(0,0);
+ requestAnimationFrame(()=>{root.style.scrollBehavior=old});
+};
+if(resetEntry){if('scrollRestoration' in history)history.scrollRestoration='manual';returnToTop();addEventListener('pageshow',returnToTop);}
 const cal = e => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(e.name + ' – ' + e.kind)}&dates=${e.ymd}T${e.st}00/${e.ymd}T${e.en}00&ctz=Asia/Kolkata&location=${enc(e.place)}`;
 const map = e => e.mapUrl || ('https://www.google.com/maps/search/?api=1&query=' + enc(e.mapq));
 const hasMap = e => !!(e.mapUrl || e.mapq);
@@ -40,7 +50,7 @@ for(let i=0;i<12;i++){s+=`<ellipse rx="8" ry="22" transform="rotate(${i*30+15}) 
 m.innerHTML=s+'<circle r="96"/><circle r="92"/><circle r="10"/>';
 
 const au=$('bg'),mu=$('music');let on=true;
-try{on=localStorage.getItem('inv-music')!=='off'}catch(e){}
+try{if(resetEntry){localStorage.setItem('inv-music','on')}else{on=localStorage.getItem('inv-music')!=='off'}}catch(e){}
 const paintMusic=()=>{mu.classList.toggle('off',!on);mu.setAttribute('aria-pressed',String(on))};paintMusic();
 const fadeIn=()=>{au.volume=0;let v=0;const iv=setInterval(()=>{v=Math.min(.45,v+.03);au.volume=v;if(v>=.45)clearInterval(iv)},150)};
 const startMusic=()=>{if(on)au.play().then(fadeIn).catch(()=>{})};
@@ -84,7 +94,7 @@ const startAutoScroll=()=>{
  const step=now=>{if(!active)return;const progress=Math.min(1,(now-start)/duration),height=Math.max(scroller.scrollHeight,document.body.scrollHeight),to=Math.max(0,height-innerHeight);scroller.scrollTop=from+(to-from)*progress;if(progress<1)frame=requestAnimationFrame(step);else stop()};
  frame=requestAnimationFrame(step);
 };
-const open=()=>{doors.classList.add('open');document.body.classList.add('go');startMusic();setTimeout(()=>{doors.remove();startAutoScroll()},2100);startPetals()};
+const open=()=>{returnToTop();doors.classList.add('open');document.body.classList.add('go');startMusic();setTimeout(()=>{doors.remove();startAutoScroll()},2100);startPetals()};
 doors.addEventListener('click',open,{once:true});
 $('openBtn').focus({preventScroll:true});
 

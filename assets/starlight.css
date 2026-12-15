@@ -158,9 +158,28 @@ html[data-event="night"] .light-toran {
   left: 0;
   z-index: 3;
   width: 100%;
-  height: auto;
-  display: block;
+  height: 132px;
+  display: flex;
+  justify-content: center;
+  background-image: url("lighting%20toran.png");
+  background-repeat: repeat-x;
+  background-position: center top;
+  background-size: auto 100%;
   pointer-events: none;
+}
+
+html[data-event="night"] .light-toran img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  html[data-event="night"] .light-toran {
+    height: clamp(132px, 18.75vw, 220px);
+  }
 }
 
 html[data-event="night"] .hero::before {
