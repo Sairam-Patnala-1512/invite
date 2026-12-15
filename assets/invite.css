@@ -135,6 +135,41 @@ h2 {
   height: 44px;
   flex: none;
 }
+html[data-event="amber"] #events .orn {
+  gap: clamp(14px, 2.5vw, 24px);
+  margin: clamp(22px, 3vw, 34px) auto;
+}
+html[data-event="amber"] #events .orn i {
+  position: relative;
+  width: clamp(58px, 10vw, 112px);
+  height: 2px;
+}
+html[data-event="amber"] #events .orn i:first-child {
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+html[data-event="amber"] #events .orn i:last-child {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+html[data-event="amber"] #events .orn i::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--gold);
+  background: var(--card);
+  transform: translateY(-50%) rotate(45deg);
+}
+html[data-event="amber"] #events .orn i:first-child::after {
+  right: -2px;
+}
+html[data-event="amber"] #events .orn i:last-child::after {
+  left: -2px;
+}
+html[data-event="amber"] #events .orn .orn-mark {
+  width: 56px;
+  height: 56px;
+}
 .reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -331,9 +366,9 @@ h2 {
     0 24px 60px #b8913c44;
   animation: pulse 2.8s ease-in-out infinite;
 }
-.seal .ring img {
-  width: 120px;
-  height: 120px;
+.seal .ring .orn-mark {
+  width: 140px;
+  height: 140px;
 }
 .seal .halo {
   position: absolute;
@@ -473,7 +508,7 @@ h2 {
 }
 .hero .emb {
   display: block;
-  width: clamp(108px, 16svh, 168px);
+  width: clamp(124px, 18svh, 184px);
   height: auto;
   aspect-ratio: 1;
   color: var(--gold);
