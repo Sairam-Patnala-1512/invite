@@ -17,7 +17,7 @@ const cal = e => `https://calendar.google.com/calendar/render?action=TEMPLATE&te
 const map = e => e.mapUrl || ('https://www.google.com/maps/search/?api=1&query=' + enc(e.mapq));
 const hasMap = e => !!(e.mapUrl || e.mapq);
 
-const panel = (e, i) => `<article class="ev t-${e.theme}" id="p-${e.theme}"${multi ? ` role="tabpanel" aria-labelledby="t-${e.theme}"` : ''}${i ? ' hidden' : ''}><svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${window.SCENES[e.theme]()}</svg><div class="body"><p class="tag">${e.date}</p><h3>${e.name}</h3><p class="kind">${e.kindHtml || e.kind}</p><div class="info"><div class="chip"><small>Date</small>${e.date}</div><div class="chip"><small>Time</small>${e.time}</div><div class="chip"><small>Venue</small>${e.place}</div></div><div class="btns">${hasMap(e) ? `<a class="btn solid" href="${map(e)}" target="_blank" rel="noopener">View location</a>` : ''}<a class="btn${hasMap(e) ? '' : ' solid'}" href="${cal(e)}" target="_blank" rel="noopener">Add to calendar</a></div></div></article>`;
+const panel = (e, i) => `<article class="ev t-${e.theme}" id="p-${e.theme}"${multi ? ` role="tabpanel" aria-labelledby="t-${e.theme}"` : ''}${i ? ' hidden' : ''}>${e.photo ? `<img class="scene" src="${e.photo}" alt="" loading="lazy">` : `<svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${window.SCENES[e.theme]()}</svg>`}<div class="body"><p class="tag">${e.date}</p><h3>${e.name}</h3><p class="kind">${e.kindHtml || e.kind}</p><div class="info"><div class="chip"><small>Date</small>${e.date}<a class="chip-action" href="${cal(e)}" target="_blank" rel="noopener">+ Add to calendar</a></div><div class="chip"><small>Time</small>${e.time}</div><div class="chip"><small>Venue</small>${e.place}${hasMap(e) ? `<a class="chip-action" href="${map(e)}" target="_blank" rel="noopener">View location &rarr;</a>` : ''}</div></div></div></article>`;
 $('evList').innerHTML = EVENTS.map(panel).join('');
 
 const tabs = $('tabs');
@@ -67,7 +67,7 @@ const garland=(w,sw)=>{let o='';const cols=tokList('--garland','#f6c92b,#f4a6cf,
     o+=`<circle cx="${x}" cy="${fy}" r="${fr}" fill="${fc}"/><circle cx="${x}" cy="${fy}" r="1.5" fill="${stamen}" opacity=".75"/>`}
    o+=`<path d="M${x-5} ${y+L}h10l3 11h-16z" fill="${bell}"/><circle cx="${x}" cy="${y+L+12}" r="2.4" fill="${clapper}"/></g>`})}
  return o};
-$('toran').innerHTML=garland(800,160);$('swag').innerHTML=garland(800,160);
+if(!document.getElementById('toranPhoto')){$('toran').innerHTML=garland(800,160);$('swag').innerHTML=garland(800,160);}
 const sparkle=(host,n)=>{for(let i=0;i<n;i++){const s=document.createElement('i');s.className='sp tw';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;transform:scale(${.5+Math.random()})`;host.appendChild(s)}};
 document.querySelectorAll('#doors .d').forEach(d=>sparkle(d,22));
 const sparkN=parseInt(tok('--spark-n','0'),10)||0;
@@ -94,16 +94,4 @@ function startPetals(){if(reduce)return;size();addEventListener('resize',size);c
   cx.restore()}
   requestAnimationFrame(step)};step()}
 
-// Demo hook: lets the palette picker repaint generated artwork after a theme
-// change, instead of reloading and replaying the entrance. Nothing in the
-// shipped page calls it.
-window.__repaintTheme=()=>{
- const t=$('toran');if(t)t.innerHTML=garland(800,160);
- const w=$('swag');if(w)w.innerHTML=garland(800,160);
- const nc=tokList('--petals','');tipCol=tok('--petal-tip','#fff1f6');
- if(nc.length&&nc[0])P.forEach((p,i)=>p.c=nc[i%nc.length]);
- document.querySelectorAll('.hero .sp').forEach(e=>e.remove());
- const n=parseInt(tok('--spark-n','0'),10)||0;
- if(n)sparkle(document.querySelector('.hero'),n);
-};
 }
