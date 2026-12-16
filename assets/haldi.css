@@ -127,7 +127,7 @@ html[data-music-default-muted="true"] .hero .amber-details .event-actions {
   justify-content: center;
   align-items: center;
   gap: 16px;
-  max-width: 390px;
+  max-width: 480px;
   margin: 32px auto 0;
 }
 
@@ -200,6 +200,13 @@ html[data-music-default-muted="true"] footer {
   }
   html[data-music-default-muted="true"] .hero .amber-details .event-facts {
     font-size: 19px;
+  }
+  html[data-music-default-muted="true"] .hero .amber-details .event-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+  html[data-music-default-muted="true"] .hero .amber-details .event-actions .chip-action {
+    flex: 0 0 220px;
   }
 }
 
