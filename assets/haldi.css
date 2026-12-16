@@ -34,6 +34,11 @@ html[data-music-default-muted="true"] .hero h1.event-title {
   text-shadow: 0 2px 0 #fff8e7, 0 10px 28px #b8913c35;
 }
 
+html[data-music-default-muted="true"] .event-title .title-article {
+  font-size: .58em;
+  vertical-align: .16em;
+}
+
 html[data-music-default-muted="true"] .event-caption {
   display: grid;
   justify-items: center;
