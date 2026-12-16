@@ -135,22 +135,22 @@ h2 {
   height: 44px;
   flex: none;
 }
-html[data-event="amber"] #events .orn {
+html[data-event="amber"] .amber-heading .orn {
   gap: clamp(14px, 2.5vw, 24px);
   margin: clamp(22px, 3vw, 34px) auto;
 }
-html[data-event="amber"] #events .orn i {
+html[data-event="amber"] .amber-heading .orn i {
   position: relative;
   width: clamp(58px, 10vw, 112px);
   height: 2px;
 }
-html[data-event="amber"] #events .orn i:first-child {
+html[data-event="amber"] .amber-heading .orn i:first-child {
   background: linear-gradient(90deg, transparent, var(--gold));
 }
-html[data-event="amber"] #events .orn i:last-child {
+html[data-event="amber"] .amber-heading .orn i:last-child {
   background: linear-gradient(90deg, var(--gold), transparent);
 }
-html[data-event="amber"] #events .orn i::after {
+html[data-event="amber"] .amber-heading .orn i::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -160,13 +160,13 @@ html[data-event="amber"] #events .orn i::after {
   background: var(--card);
   transform: translateY(-50%) rotate(45deg);
 }
-html[data-event="amber"] #events .orn i:first-child::after {
+html[data-event="amber"] .amber-heading .orn i:first-child::after {
   right: -2px;
 }
-html[data-event="amber"] #events .orn i:last-child::after {
+html[data-event="amber"] .amber-heading .orn i:last-child::after {
   left: -2px;
 }
-html[data-event="amber"] #events .orn .orn-mark {
+html[data-event="amber"] .amber-heading .orn .orn-mark {
   width: 56px;
   height: 56px;
 }
@@ -289,39 +289,6 @@ html[data-event="amber"] #events .orn .orn-mark {
 #doors.open .toran-photo {
   opacity: 0;
 }
-@media (min-width: 1024px) {
-  html[data-event="amber"] #doors::before,
-  html[data-event="amber"] #doors::after,
-  html[data-event="amber"] .hero::before,
-  html[data-event="amber"] .hero::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    height: clamp(110px, 24vw, 170px);
-    background: url("toran-haldi.webp") repeat-x top left / auto 100%;
-    pointer-events: none;
-    z-index: 1;
-  }
-  html[data-event="amber"] #doors::before,
-  html[data-event="amber"] #doors::after {
-    width: calc((100% - 680px) / 2);
-  }
-  html[data-event="amber"] #doors::before,
-  html[data-event="amber"] .hero::before {
-    left: 0;
-    background-position: right top;
-  }
-  html[data-event="amber"] #doors::after,
-  html[data-event="amber"] .hero::after {
-    right: 0;
-    background-position: left top;
-  }
-  html[data-event="amber"] .hero::before,
-  html[data-event="amber"] .hero::after {
-    height: var(--swag-h);
-    width: calc((100% - 600px) / 2);
-  }
-}
 .sp {
   position: absolute;
   width: 5px;
@@ -366,6 +333,56 @@ html[data-event="amber"] #events .orn .orn-mark {
     0 24px 60px #b8913c44;
   animation: pulse 2.8s ease-in-out infinite;
 }
+html[data-event="amber"] .seal .ring {
+  background: radial-gradient(circle, #fff7fa 60%, var(--seal-ring));
+}
+html[data-event="amber"] .seal button {
+  animation: tap-pulse 1.8s ease-in-out infinite;
+}
+html[data-event="amber"] .hero .dates {
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 24px;
+}
+html[data-event="amber"] .hero .inner {
+  margin-top: clamp(24px, 4svh, 42px);
+}
+html[data-event="amber"] {
+  --swag-h: 0px;
+  --swag-gap: 0px;
+}
+html[data-event="amber"] .hero .hero-sub {
+  width: fit-content;
+  padding: 7px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 8px 24px #b8913c33;
+}
+html[data-event="amber"] .hero .amber-details {
+  max-width: 860px;
+  margin: 24px auto 0;
+  padding: 18px 0 0;
+}
+html[data-event="amber"] .hero .amber-details h2 {
+  margin: 0;
+  font-size: clamp(26px, 4.5vw, 38px);
+}
+html[data-event="amber"] .hero .amber-details .orn {
+  margin: 12px auto;
+}
+html[data-event="amber"] .hero .amber-details #evList {
+  margin-top: 16px;
+}
+html[data-event="amber"] .hero .amber-details .ev .body {
+  padding: 20px 18px;
+}
+html[data-event="amber"] .hero .amber-details .ev h3 {
+  font-size: clamp(34px, 6vw, 52px);
+}
+html[data-event="amber"] .hero .amber-details .info {
+  margin: 18px auto 0;
+}
 .seal .ring .orn-mark {
   width: 140px;
   height: 140px;
@@ -391,6 +408,12 @@ html[data-event="amber"] #events .orn .orn-mark {
       0 0 0 14px #ffffff70,
       0 0 0 15px var(--line-soft),
       0 24px 70px #b8913c66;
+  }
+}
+@keyframes tap-pulse {
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 12px 30px #b8913c55;
   }
 }
 .seal .nm {

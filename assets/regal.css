@@ -1,0 +1,884 @@
+/* Main Event layout only. Haldi and Sangeet do not load this file. */
+html[data-event="regal"] {
+  color-scheme: light;
+  --bg: #f8f2e8;
+  --bg-grad: linear-gradient(180deg, #fbf6ed, #f2e7d5 54%, #faf4e8);
+  --ink: #30202a;
+  --soft: #756168;
+  --gold: #b68b49;
+  --blush: #f3e5db;
+  --lav: #eee6dc;
+  --mint: #e8ede3;
+  --peach: #f8eee1;
+  --card: #fffaf0;
+  --line-faint: #b68b4930;
+  --line-soft: #b68b4960;
+  --line-mid: #b68b49a0;
+  --line-strong: #d5b86e;
+  --door-1: #4d2637;
+  --door-2: #241a23;
+  --door-glow: #e8cd8b42;
+  --spark: #f0d48c;
+  --name-1: #83523f;
+  --garland: #eed28b, #a34f56, #fff2d2, #537254, #d2a54f, #e8c77c;
+  --garland-leaf: #416349;
+  --garland-bell: #c39a4e;
+  --garland-stamen: #925d35;
+  --garland-string: #bd994d;
+  --garland-clapper: #76502c;
+  --petals: #e4bd70, #c77c78, #82936e, #fff1d3;
+  --petal-tip: #fff9ea;
+  --swag-h: clamp(88px, 12vw, 142px);
+}
+
+html[data-event="regal"] body {
+  background: var(--bg-grad);
+  color: var(--ink);
+}
+
+/* Invitation entrance */
+html[data-event="regal"] #doors {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 46%, #75523656, transparent 46%),
+    radial-gradient(ellipse at 50% 100%, #512d3a70, transparent 56%),
+    linear-gradient(180deg, #17131b, #211821 52%, #100e14);
+  transition: opacity 1.5s ease, visibility 0s linear 1.5s;
+}
+
+html[data-event="regal"] #doors::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 20%, #08070b80 100%);
+  pointer-events: none;
+}
+
+html[data-event="regal"] #doors::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at center, #fff5d9 0, #f5d881b8 5%, #d2a34c4a 20%, transparent 54%);
+  transform: scale(.16);
+  pointer-events: none;
+}
+
+html[data-event="regal"] #doors.open {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html[data-event="regal"] #doors.open::after {
+  animation: regal-arch-flare 1.45s ease-out both;
+}
+
+@keyframes regal-arch-flare {
+  0% { opacity: 0; transform: scale(.16); }
+  18% { opacity: .9; }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+html[data-event="regal"] #doors #toran {
+  height: clamp(104px, 13vw, 170px);
+  background: url("mainevent2.webp") repeat-x center top / auto 100%;
+}
+
+html[data-event="regal"] #doors .toran-photo { display: none; }
+
+html[data-event="regal"] #doors .welcome-arch {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: min(470px, 112vw, 48vh);
+  aspect-ratio: 1800 / 2200;
+  translate: -50% -50%;
+  background: url("mainevent3.webp") center / contain no-repeat;
+  filter: drop-shadow(0 24px 42px #09070a66);
+  transition: opacity .85s ease, scale 1.2s cubic-bezier(.2,.8,.2,1), filter .8s ease;
+  pointer-events: none;
+}
+
+html[data-event="regal"] #doors .arch-stars {
+  position: absolute;
+  top: 2.5%;
+  left: 50%;
+  translate: -50% 0;
+  color: #f3d686;
+  font-size: clamp(16px, 3vw, 22px);
+  letter-spacing: .08em;
+  white-space: nowrap;
+  text-shadow: 0 0 14px #f1d481b0, 0 2px 10px #09070a;
+  animation: arch-star-glow 2.8s ease-in-out infinite alternate;
+}
+
+html[data-event="regal"] #doors.open .welcome-arch {
+  opacity: 0;
+  scale: 1.12;
+  filter: drop-shadow(0 0 48px #f4d786aa);
+}
+
+html[data-event="regal"] #doors.open #toran {
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: opacity .6s ease, transform .9s ease;
+}
+
+html[data-event="regal"] #doors .arch-open-btn {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+  width: min(330px, calc(100vw - 48px));
+  min-height: 54px;
+  padding: 0 20px;
+  transform: translateX(-50%);
+  border: 1px solid #f0d892;
+  border-radius: 999px;
+  color: #382331;
+  background: linear-gradient(115deg, #f5e8c4, #d7b765 54%, #f2dda5);
+  box-shadow: 0 0 0 5px #d7b7652b, 0 14px 34px #08060ba6;
+  font: 600 15px Jost, sans-serif;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: opacity .45s ease, transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+}
+
+html[data-event="regal"] #doors .arch-open-btn:hover {
+  box-shadow: 0 0 0 7px #d7b7653b, 0 18px 40px #08060bcc;
+}
+
+html[data-event="regal"] #doors .arch-open-btn:focus-visible {
+  outline: 3px solid #f5e8c4;
+  outline-offset: 5px;
+}
+
+html[data-event="regal"] #doors.open .arch-open-btn {
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+}
+
+@keyframes arch-star-glow {
+  from { opacity: .7; filter: drop-shadow(0 0 3px #f4d98e); }
+  to { opacity: 1; filter: drop-shadow(0 0 10px #f4d98e); }
+}
+
+/* Hero: a two-column invitation composition with a decorative portrait frame. */
+html[data-event="regal"] .hero {
+  display: block;
+  min-height: 100svh;
+  padding: calc(var(--swag-h) + clamp(34px, 6vh, 72px)) clamp(22px, 7vw, 104px) clamp(44px, 8vh, 88px);
+  text-align: left;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 44%, #e9d6ae88 0, #e9d6ae00 42%),
+    radial-gradient(ellipse at 0% 100%, #a24b4c19 0, transparent 42%),
+    linear-gradient(128deg, #fbf7ee 0%, #f5eddf 55%, #eadfc9 100%);
+}
+
+html[data-event="regal"] .hero::before {
+  content: "";
+  position: absolute;
+  inset: 18px clamp(12px, 2vw, 28px);
+  border: 1px solid #b68b4950;
+  border-radius: 48% 48% 4px 4px / 15% 15% 4px 4px;
+  box-shadow: inset 0 0 0 7px #fff8e13a, inset 0 0 0 8px #b68b492c;
+  pointer-events: none;
+}
+
+html[data-event="regal"] .hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  width: 74px;
+  height: 1px;
+  translate: -50% 0;
+  background: linear-gradient(90deg, transparent, #aa813e, transparent);
+}
+
+html[data-event="regal"] .hero .swag {
+  z-index: 4;
+  background: url("mainevent2.webp") repeat-x center top / auto 100%;
+}
+
+html[data-event="regal"] .royal-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+  width: min(1240px, 100%);
+  min-height: min(690px, calc(100svh - var(--swag-h) - 120px));
+  margin: 0 auto;
+}
+
+html[data-event="regal"] .royal-copy { position: relative; z-index: 2; }
+
+html[data-event="regal"] .royal-kicker,
+html[data-event="regal"] .royal-meta {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #806044;
+  font: 600 11px/1.4 Jost, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+html[data-event="regal"] .royal-kicker span {
+  width: 26px;
+  height: 1px;
+  background: #b68b49;
+}
+
+html[data-event="regal"] .royal-intro {
+  margin: clamp(22px, 4vh, 42px) 0 10px;
+  color: #926f50;
+  font: italic clamp(21px, 3vw, 30px)/1.2 "Cormorant Garamond", Georgia, serif;
+}
+
+html[data-event="regal"] .royal-names {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  font-weight: 400;
+}
+
+html[data-event="regal"] .royal-name {
+  color: #673649;
+  font: 600 clamp(38px, 5.5vw, 76px)/1.04 Cinzel, Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+html[data-event="regal"] .royal-name i {
+  color: #b68b49;
+  font: italic 500 .72em "Cormorant Garamond", Georgia, serif;
+}
+
+html[data-event="regal"] .royal-role {
+  margin-top: 3px;
+  color: #6b5b53;
+  font: italic 500 clamp(17px, 2vw, 23px)/1.15 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .06em;
+}
+
+html[data-event="regal"] .royal-separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 15px 0 12px;
+  color: #a57b3c;
+  font-size: 15px;
+}
+
+html[data-event="regal"] .royal-separator i {
+  width: 42px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b68b49);
+}
+
+html[data-event="regal"] .royal-separator i:last-child {
+  background: linear-gradient(90deg, #b68b49, transparent);
+}
+
+html[data-event="regal"] .royal-boy { color: #315748; }
+
+html[data-event="regal"] .royal-invitation {
+  margin: clamp(24px, 4vh, 40px) 0 0;
+  color: #6f5c5a;
+  font: 400 clamp(16px, 1.65vw, 19px)/1.7 "Cormorant Garamond", Georgia, serif;
+}
+
+html[data-event="regal"] .royal-meta {
+  flex-wrap: wrap;
+  gap: 9px 15px;
+  margin-top: 26px;
+  color: #654e45;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+html[data-event="regal"] .royal-meta i {
+  width: 4px;
+  height: 4px;
+  border: 1px solid #aa813e;
+  transform: rotate(45deg);
+}
+
+html[data-event="regal"] .royal-scroll {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(34px, 6vh, 60px);
+  color: #846a53;
+  font: 600 10px Jost, sans-serif;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+html[data-event="regal"] .royal-scroll span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #b68b4970;
+  border-radius: 50%;
+  color: #8d6836;
+  font-size: 14px;
+  animation: royal-bob 2s ease-in-out infinite;
+}
+
+@keyframes royal-bob {
+  50% { transform: translateY(3px); }
+}
+
+html[data-event="regal"] .royal-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(390px, 55vw, 620px);
+  isolation: isolate;
+}
+
+html[data-event="regal"] .royal-art .mandala {
+  z-index: -1;
+  top: 50%;
+  width: min(112%, 620px);
+  color: #906b35;
+  opacity: .2;
+}
+
+html[data-event="regal"] .royal-art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(94%, 540px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffaf0c9 0 43%, #d8c18b40 44%, transparent 70%);
+}
+
+html[data-event="regal"] .royal-portrait {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(100%, 720px);
+  max-height: min(660px, 72svh);
+  object-fit: contain;
+  filter: drop-shadow(0 26px 28px #3e2c2228);
+}
+
+html[data-event="regal"] .royal-art-star {
+  position: absolute;
+  color: #a77d39;
+  text-shadow: 0 0 16px #f4e3b3;
+}
+
+html[data-event="regal"] .star-one { top: 15%; right: 6%; font-size: 27px; }
+html[data-event="regal"] .star-two { bottom: 18%; left: 4%; font-size: 36px; }
+
+html[data-event="regal"] .royal-art-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b68b49;
+  box-shadow: 0 0 16px #b68b4977;
+}
+
+html[data-event="regal"] .dot-one { top: 25%; left: 7%; }
+html[data-event="regal"] .dot-two { right: 11%; bottom: 26%; width: 5px; height: 5px; }
+
+/* Countdown is a pause in the story, set like a dark velvet title card. */
+html[data-event="regal"] .royal-countdown {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(66px, 9vw, 112px) 20px clamp(52px, 7vw, 82px);
+  color: #fff1d2;
+  background:
+    radial-gradient(ellipse at 50% -30%, #895b4e6b, transparent 62%),
+    linear-gradient(120deg, #271c27, #4a293c 52%, #241b27);
+  border-top: 1px solid #d6b66e;
+  border-bottom: 1px solid #d6b66e;
+}
+
+html[data-event="regal"] .countdown-heading,
+html[data-event="regal"] .count { position: relative; z-index: 1; }
+
+html[data-event="regal"] .royal-eyebrow {
+  margin: 0 0 13px;
+  color: #dfc27d;
+  font: 600 10px Jost, sans-serif;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+}
+
+html[data-event="regal"] .royal-countdown h2 {
+  color: #fff4df;
+  font: 500 clamp(28px, 4.2vw, 43px)/1.2 "Cormorant Garamond", Georgia, serif;
+}
+
+html[data-event="regal"] .count {
+  gap: clamp(8px, 2vw, 18px);
+  max-width: 700px;
+  margin: clamp(28px, 4vw, 42px) auto 0;
+}
+
+html[data-event="regal"] .count div {
+  padding: clamp(17px, 3vw, 27px) 6px;
+  border: 1px solid #d6b66e83;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #412739, #2d202d);
+  box-shadow: inset 0 0 0 4px #fff8e50a, 0 12px 30px #120d13a3;
+}
+
+html[data-event="regal"] .count b {
+  color: #efd891;
+  font: 500 clamp(32px, 6vw, 52px)/1 "Cormorant Garamond", Georgia, serif;
+}
+
+html[data-event="regal"] .count small {
+  color: #f0e3cd;
+  font: 500 10px Jost, sans-serif;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+html[data-event="regal"] .countdown-flourish {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  translate: -50% 0;
+  color: #d6b66e77;
+  font-size: 14px;
+  letter-spacing: .3em;
+}
+
+/* Featured ceremony spread */
+html[data-event="regal"] .royal-celebration {
+  padding-top: clamp(74px, 11vw, 132px);
+  padding-bottom: clamp(80px, 12vw, 144px);
+  background:
+    radial-gradient(ellipse at 50% 0%, #fffdf6 0, transparent 58rem),
+    linear-gradient(180deg, #f8f1e4, #eee2d0);
+}
+
+html[data-event="regal"] .royal-celebration .wrap {
+  max-width: 1220px;
+}
+
+html[data-event="regal"] .celebration-heading {
+  max-width: 760px;
+  margin: 0 auto clamp(36px, 5vw, 58px);
+  text-align: center;
+}
+
+html[data-event="regal"] .celebration-heading h2 {
+  color: #4c293a;
+  font: 500 clamp(36px, 5.4vw, 62px)/1.04 "Cormorant Garamond", Georgia, serif;
+}
+
+html[data-event="regal"] .celebration-heading h2 i {
+  color: #315748;
+  font-weight: 500;
+}
+
+html[data-event="regal"] .royal-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 22px auto 16px;
+}
+
+html[data-event="regal"] .royal-divider span {
+  width: clamp(46px, 10vw, 104px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ad8544);
+}
+
+html[data-event="regal"] .royal-divider span:last-child {
+  background: linear-gradient(90deg, #ad8544, transparent);
+}
+
+html[data-event="regal"] .royal-divider-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 52px;
+  border: 1px solid #c6a65f;
+  border-radius: 50%;
+  background: #fffdf7;
+  color: #98713a;
+  font-style: normal;
+  font-size: 22px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 7px #94703a30);
+}
+
+html[data-event="regal"] .celebration-note {
+  max-width: 520px;
+  margin: 0 auto;
+  color: #74615b;
+  font: 400 18px/1.55 "Cormorant Garamond", Georgia, serif;
+}
+
+html[data-event="regal"] #evList {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 9px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #b38a47, #f1dfa9 27%, #a77c3d 58%, #ead294);
+  box-shadow: 0 28px 75px #38222b2e;
+}
+
+html[data-event="regal"] .t-regal {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #fff2d0;
+  border-radius: 13px;
+  background: linear-gradient(140deg, #fffaf0, #f2e6d0);
+  box-shadow: inset 0 0 0 7px #a47b3c14, inset 0 0 0 8px #b78a496b;
+}
+
+html[data-event="regal"] .t-regal .scene { display: none; }
+
+html[data-event="regal"] .t-regal .body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(30px, 5vw, 58px) clamp(22px, 4vw, 46px);
+  text-align: center;
+}
+
+html[data-event="regal"] .t-regal .tag {
+  color: #81695a;
+  font: 600 10px Jost, sans-serif;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+html[data-event="regal"] .t-regal h3 {
+  margin: 12px 0 14px;
+  color: #69374a;
+  font: 600 clamp(28px, 3vw, 42px)/1.1 Cinzel, Georgia, serif;
+  letter-spacing: .04em;
+}
+
+html[data-event="regal"] .t-regal .kind {
+  color: #352630;
+  font: 500 clamp(18px, 2vw, 22px)/1.55 "Cormorant Garamond", Georgia, serif;
+}
+
+html[data-event="regal"] .t-regal .kind b {
+  color: #315748;
+  font: 600 12px/1.8 Cinzel, Georgia, serif;
+  letter-spacing: .08em;
+}
+
+html[data-event="regal"] .t-regal .info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 900px;
+  margin: 25px auto 0;
+}
+
+html[data-event="regal"] .t-regal .chip {
+  padding: 12px 14px;
+  border: 1px solid #b68b4970;
+  border-radius: 12px;
+  background: #fffaf0b5;
+  color: #3f2b34;
+  font: 500 15px/1.4 "Cormorant Garamond", Georgia, serif;
+}
+
+html[data-event="regal"] .t-regal .chip small {
+  color: #98723c;
+  font: 600 9px Jost, sans-serif;
+  letter-spacing: .17em;
+}
+
+html[data-event="regal"] .t-regal .chip-action {
+  border-color: #b68b494b;
+  color: #71384a;
+}
+
+/* Family blessing */
+html[data-event="regal"] .royal-footer {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(74px, 10vw, 112px);
+  padding-bottom: clamp(64px, 9vw, 100px);
+  color: #fff2d5;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% -24%, #81554770, transparent 62%),
+    linear-gradient(125deg, #251b25, #4b293c 52%, #241a26);
+  border-top: 1px solid #d6b66e;
+}
+
+html[data-event="regal"] .royal-footer::before,
+html[data-event="regal"] .royal-footer::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  width: min(12vw, 120px);
+  border: 1px solid #d6b66e36;
+  border-radius: 50% 50% 2px 2px / 18% 18% 2px 2px;
+  pointer-events: none;
+}
+
+html[data-event="regal"] .royal-footer::before { left: 18px; }
+html[data-event="regal"] .royal-footer::after { right: 18px; }
+
+html[data-event="regal"] .footer-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+html[data-event="regal"] .footer-ornament {
+  color: #e2c57c;
+  font-size: 20px;
+}
+
+html[data-event="regal"] .footer-script {
+  margin: 8px 0 0;
+  color: #efd695;
+  font: 400 clamp(36px, 6vw, 56px)/1.1 "Great Vibes", cursive;
+}
+
+html[data-event="regal"] .footer-copy {
+  margin: 15px 0 0;
+  color: #e7d9c1;
+  font: italic 400 19px "Cormorant Garamond", Georgia, serif;
+}
+
+html[data-event="regal"] .family-names {
+  display: grid;
+  gap: 12px;
+  margin: 30px 0 0;
+}
+
+html[data-event="regal"] .family-names p {
+  color: #fff3d8;
+  font: 500 clamp(12px, 1.7vw, 15px) Cinzel, Georgia, serif;
+  letter-spacing: .07em;
+}
+
+html[data-event="regal"] .family-names span { color: #d8ba70; }
+
+html[data-event="regal"] .footer-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 30px 0 0;
+  color: #d8ba70;
+}
+
+html[data-event="regal"] .footer-rule span {
+  width: 60px;
+  height: 1px;
+  background: #d8ba7070;
+}
+
+html[data-event="regal"] .footer-thanks {
+  margin: 17px 0 0;
+  color: #e7d9c1;
+  font: 400 16px "Cormorant Garamond", Georgia, serif;
+}
+
+html[data-event="regal"] .modeBtn {
+  border-color: #b68b49;
+  color: #795934;
+  background: #fff9edeb;
+}
+
+@media (max-width: 760px) {
+  html[data-event="regal"] .hero {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  html[data-event="regal"] .royal-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    min-height: 0;
+  }
+
+  html[data-event="regal"] .royal-copy { text-align: center; }
+
+  html[data-event="regal"] .royal-kicker,
+  html[data-event="regal"] .royal-meta,
+  html[data-event="regal"] .royal-names { justify-content: center; align-items: center; }
+
+  html[data-event="regal"] .royal-meta { gap: 8px 11px; }
+  html[data-event="regal"] .royal-invitation br { display: none; }
+  html[data-event="regal"] .royal-scroll { justify-content: center; margin-top: 23px; }
+
+  html[data-event="regal"] .royal-art {
+    min-height: clamp(300px, 86vw, 430px);
+    margin-top: 2px;
+  }
+
+  html[data-event="regal"] .royal-portrait { width: min(100%, 520px); max-height: none; }
+  html[data-event="regal"] .royal-art::before { width: min(82%, 390px); }
+
+  html[data-event="regal"] .royal-countdown { padding-right: 14px; padding-left: 14px; }
+
+  html[data-event="regal"] .t-regal .info {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    max-width: 520px;
+  }
+
+  html[data-event="regal"] .royal-footer::before,
+  html[data-event="regal"] .royal-footer::after {
+    width: 9vw;
+    opacity: .6;
+  }
+}
+
+@media (max-width: 430px) {
+  html[data-event="regal"] .royal-name { font-size: clamp(31px, 9vw, 40px); }
+  html[data-event="regal"] .royal-portrait { width: 108%; }
+  html[data-event="regal"] .count { gap: 6px; }
+  html[data-event="regal"] .count small { font-size: 8px; letter-spacing: .09em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-event="regal"] .royal-scroll span { animation: none; }
+}
+
+/* Full-page night palette for the Main Event. */
+html[data-event="regal"] {
+  color-scheme: dark;
+  --bg: #111017;
+  --bg-grad: linear-gradient(180deg, #111017, #17121d 52%, #100f15);
+  --ink: #f4ead5;
+  --soft: #c1b2a3;
+  --gold: #d3b36a;
+  --blush: #241922;
+  --lav: #1c1924;
+  --mint: #1a211e;
+  --peach: #211b22;
+  --card: #211b24;
+  --line-faint: #d3b36a25;
+  --line-soft: #d3b36a55;
+  --line-mid: #d3b36a99;
+  --line-strong: #e0c47d;
+  --door-1: #432334;
+  --door-2: #17141b;
+  --door-glow: #e8cd8b35;
+  --name-1: #e2c477;
+}
+
+html[data-event="regal"] body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #32253055, transparent 48rem),
+    var(--bg-grad);
+  color: #f4ead5;
+}
+
+html[data-event="regal"] .hero {
+  background:
+    radial-gradient(ellipse at 77% 44%, #604b373d 0, transparent 43%),
+    radial-gradient(ellipse at 0% 100%, #8a3e4a23 0, transparent 42%),
+    linear-gradient(128deg, #15131b 0%, #211823 55%, #171820 100%);
+}
+
+html[data-event="regal"] .hero::before {
+  border-color: #d3b36a50;
+  box-shadow: inset 0 0 0 7px #fff8e108, inset 0 0 0 8px #d3b36a25;
+}
+
+html[data-event="regal"] .hero::after {
+  background: linear-gradient(90deg, transparent, #d3b36a, transparent);
+}
+
+html[data-event="regal"] .royal-kicker,
+html[data-event="regal"] .royal-meta { color: #d8c79f; }
+
+html[data-event="regal"] .royal-kicker span,
+html[data-event="regal"] .royal-separator i,
+html[data-event="regal"] .royal-separator i:last-child { background: #c6a45e; }
+
+html[data-event="regal"] .royal-intro { color: #d7bd88; }
+html[data-event="regal"] .royal-name { color: #e2c477; text-shadow: 0 2px 18px #d8b66a18; }
+html[data-event="regal"] .royal-boy { color: #a8c4a5; }
+html[data-event="regal"] .royal-role,
+html[data-event="regal"] .royal-invitation { color: #e2d6c3; }
+html[data-event="regal"] .royal-meta i { border-color: #d3b36a; }
+html[data-event="regal"] .royal-art::before {
+  background: radial-gradient(circle, #d1ae6530 0 32%, #9d7a3720 45%, transparent 70%);
+}
+html[data-event="regal"] .royal-art-star { color: #e0c579; }
+html[data-event="regal"] .royal-art-dot { background: #e0c579; }
+
+html[data-event="regal"] .royal-divider-mark { box-shadow: 0 4px 14px #07060a40; }
+
+html[data-event="regal"] .royal-celebration {
+  background:
+    radial-gradient(ellipse at 50% 0%, #382831 0, transparent 58rem),
+    linear-gradient(180deg, #17151c, #201821 54%, #15151b);
+}
+
+html[data-event="regal"] .celebration-heading h2 { color: #f3e6cf; }
+html[data-event="regal"] .celebration-heading h2 i { color: #b9c8a0; }
+html[data-event="regal"] .celebration-note { color: #c9bcad; }
+html[data-event="regal"] .royal-divider span { background: linear-gradient(90deg, transparent, #d3b36a); }
+html[data-event="regal"] .royal-divider span:last-child { background: linear-gradient(90deg, #d3b36a, transparent); }
+
+html[data-event="regal"] #evList {
+  background: linear-gradient(135deg, #9e7838, #e1c77f 27%, #896434 58%, #d3b36a);
+  box-shadow: 0 28px 75px #05040870;
+}
+
+html[data-event="regal"] .t-regal {
+  border-color: #f1dfad;
+  background: linear-gradient(140deg, #211b24, #18161d);
+  box-shadow: inset 0 0 0 7px #d3b36a0d, inset 0 0 0 8px #d3b36a66;
+}
+
+html[data-event="regal"] .t-regal .tag { color: #cfbd9e; }
+html[data-event="regal"] .t-regal h3 { color: #e4c77e; }
+html[data-event="regal"] .t-regal .kind { color: #f1e6d3; }
+html[data-event="regal"] .t-regal .kind b { color: #b9c8a0; }
+
+html[data-event="regal"] .t-regal .chip {
+  border-color: #d3b36a80;
+  background: linear-gradient(145deg, #2a2229, #1e1a21);
+  color: #f1e6d3;
+  box-shadow: inset 0 0 0 3px #d3b36a0b;
+}
+
+html[data-event="regal"] .t-regal .chip small { color: #e0c579; }
+html[data-event="regal"] .t-regal .chip-action { border-color: #d3b36a4d; color: #e8d191; }
+html[data-event="regal"] .t-regal .chip-action:focus-visible { outline-color: #e8d191; }
+
+html[data-event="regal"] .royal-footer {
+  background:
+    radial-gradient(ellipse at 50% -24%, #81554752, transparent 62%),
+    linear-gradient(125deg, #17141b, #382333 52%, #17141b);
+}
+
+html[data-event="regal"] .modeBtn {
+  border-color: #d3b36a;
+  color: #e2c477;
+  background: #211b24ed;
+}
+
