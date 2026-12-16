@@ -28,8 +28,8 @@ const map = e => e.mapUrl || ('https://www.google.com/maps/search/?api=1&query='
 const hasMap = e => !!(e.mapUrl || e.mapq);
 
 const eventDetails = e => e.noTitle
- ? `<div class="event-facts"><p><span class="fact-prefix">${e.datePrefix || ''}</span><span class="fact-main">${e.date}</span></p><p><span class="fact-prefix">${e.timePrefix || ''}</span><span class="fact-main">${e.time}</span></p><p><span class="fact-prefix">${e.placePrefix || ''}</span><span class="fact-main">${e.placeDisplay || e.place}</span></p></div><div class="event-actions"><a class="chip-action" href="${cal(e)}" target="_blank" rel="noopener">Add to calendar</a>${hasMap(e) ? `<a class="chip-action" href="${map(e)}" target="_blank" rel="noopener">View location</a>` : ''}</div>`
- : `<div class="info"><div class="chip"><small>Date</small>${e.date}<a class="chip-action" href="${cal(e)}" target="_blank" rel="noopener">+ Add to calendar</a></div><div class="chip"><small>Time</small>${e.time}</div><div class="chip"><small>Venue</small>${e.place}${hasMap(e) ? `<a class="chip-action" href="${map(e)}" target="_blank" rel="noopener">View location &rarr;</a>` : ''}</div></div>`;
+ ? `<div class="event-facts">${e.noDate ? '' : `<p><span class="fact-prefix">${e.datePrefix || ''}</span><span class="fact-main">${e.date}</span></p>`}<p><span class="fact-prefix">${e.timePrefix || ''}</span><span class="fact-main">${e.time}</span></p><p><span class="fact-prefix">${e.placePrefix || ''}</span><span class="fact-main">${e.placeDisplay || e.place}</span></p></div><div class="event-actions"><a class="chip-action" href="${cal(e)}" target="_blank" rel="noopener">Add to calendar</a>${hasMap(e) ? `<a class="chip-action" href="${map(e)}" target="_blank" rel="noopener">View location</a>` : ''}</div>`
+ : `<div class="info">${e.noDate ? '' : `<div class="chip"><small>Date</small>${e.date}<a class="chip-action" href="${cal(e)}" target="_blank" rel="noopener">+ Add to calendar</a></div>`}<div class="chip"><small>Time</small>${e.time}</div><div class="chip"><small>Venue</small>${e.place}${hasMap(e) ? `<a class="chip-action" href="${map(e)}" target="_blank" rel="noopener">View location &rarr;</a>` : ''}</div></div>`;
 const panel = (e, i) => `<article class="ev t-${e.theme}" id="p-${e.theme}"${multi ? ` role="tabpanel" aria-labelledby="t-${e.theme}"` : ''}${i ? ' hidden' : ''}>${e.noScene ? '' : e.photo ? `<img class="scene" src="${e.photo}" alt="" loading="lazy">` : `<svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${window.SCENES[e.theme]()}</svg>`}<div class="body">${e.noTitle ? '' : `<p class="tag">${e.date}</p><h3>${e.name}</h3><p class="kind">${e.kindHtml || e.kind}</p>`}${eventDetails(e)}</div></article>`;
 $('evList').innerHTML = EVENTS.map(panel).join('');
 
@@ -52,12 +52,12 @@ for(let i=0;i<24;i++){s+=`<ellipse rx="14" ry="44" transform="rotate(${i*15}) tr
 for(let i=0;i<12;i++){s+=`<ellipse rx="8" ry="22" transform="rotate(${i*30+15}) translate(0 -24)"/>`;}
 m.innerHTML=s+'<circle r="96"/><circle r="92"/><circle r="10"/>';
 
-const au=$('bg'),mu=$('music'),muteByDefault=document.documentElement.dataset.musicDefaultMuted==='true',musicKey=muteByDefault?'inv-music-haldi':'inv-music';let on=true;
+const au=$('bg'),mu=$('music'),muteByDefault=document.documentElement.dataset.musicDefaultMuted==='true',musicKey=document.documentElement.dataset.musicKey||(muteByDefault?'inv-music-haldi':'inv-music');let on=true;
 try{if(resetEntry&&!muteByDefault){localStorage.setItem(musicKey,'on')}else{const saved=localStorage.getItem(musicKey);on=saved===null?!muteByDefault:saved==='on'}}catch(e){on=!muteByDefault}
 const paintMusic=()=>{mu.classList.toggle('off',!on);mu.setAttribute('aria-pressed',String(on))};paintMusic();
 const fadeIn=()=>{au.volume=0;let v=0;const iv=setInterval(()=>{v=Math.min(.45,v+.03);au.volume=v;if(v>=.45)clearInterval(iv)},150)};
 const startMusic=()=>{if(on)au.play().then(fadeIn).catch(()=>{})};
-mu.addEventListener('click',()=>{on=!on;try{localStorage.setItem('inv-music',on?'on':'off')}catch(e){}paintMusic();if(on){au.volume=.45;au.play().catch(()=>{})}else au.pause()});
+mu.addEventListener('click',()=>{on=!on;try{localStorage.setItem(musicKey,on?'on':'off')}catch(e){}paintMusic();if(on){au.volume=.45;au.play().catch(()=>{})}else au.pause()});
 au.addEventListener('error',()=>{mu.hidden=true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(on&&au.currentTime>0)au.play().catch(()=>{})});
 

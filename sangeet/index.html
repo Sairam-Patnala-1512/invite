@@ -1,17 +1,17 @@
 <!-- TEMPLATE. The deployed pages are generated from this file by
      source/build.py -- edit source/events.py for content changes. -->
 <!DOCTYPE html>
-<html lang="en" data-event="night">
+<html lang="en" data-event="night" data-music-default-muted="true" data-music-key="sangeet">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Sangeet Night · Aakruthi, Aashritha &amp; Shriyaan</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230b0919%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%231c1430%27 stroke=%27%23ff8bd3%27 stroke-width=%271.5%27/%3E%3Cpath d=%27M18 7v13a4 4 0 1 1-2-3.5V10l8-2v10a4 4 0 1 1-2-3.5V6z%27 fill=%27%23ffe17c%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23071634%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%2312316f%27 stroke=%27%237298ed%27 stroke-width=%271.5%27/%3E%3Cpath d=%27M18 7v13a4 4 0 1 1-2-3.5V10l8-2v10a4 4 0 1 1-2-3.5V6z%27 fill=%27%23ffe17c%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cinzel:wght@500;600&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/invite.css?v=7b7b6b47">
-<link rel="stylesheet" href="../assets/starlight.css?v=fbd01a08">
+<link rel="stylesheet" href="../assets/starlight.css?v=sangeet-royal-dark-4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,8 +23,8 @@
   <svg id="toran" viewBox="0 0 800 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
   <div class="seal">
     <p class="inv">One night. One dance floor.</p>
-    <div class="ring"><span class="halo h1"></span><span class="halo h2"></span><img class="sangeet-symbol" src="../assets/sangeetsymbol.png" alt="" aria-hidden="true"></div>
-    <p class="nm">AAKRUTHI &amp; AASHRITHA<br>&middot;&nbsp;SHRIYAAN REDDY</p>
+    <div class="ring"><span class="halo h1"></span><span class="halo h2"></span><img class="sangeet-symbol" src="../assets/sangeetsymbol.webp" alt="" aria-hidden="true"></div>
+    <p class="nm">AAKRUTHI &amp; AASHRITHA<br>&middot;&nbsp;SHRIYAAN</p>
     <div class="entry-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <button type="button" id="openBtn">Tap to start the celebration</button>
   </div>
@@ -32,24 +32,31 @@
 <canvas id="petals" aria-hidden="true"></canvas>
 <canvas id="snow" aria-hidden="true"></canvas>
 <audio id="bg" loop preload="auto" src="../assets/sangeet.mp3"></audio>
-<button class="modeBtn" id="music" type="button" aria-label="Turn background music on or off" aria-pressed="true">
+<button class="modeBtn" id="music" type="button" aria-label="Turn background music on or off" aria-pressed="false">
   <svg class="mon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
   <svg class="moff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
 </button>
 
 <header class="hero band" id="top">
   <svg class="swag" id="swag" viewBox="0 0 800 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
-  <div class="light-toran" aria-hidden="true"><img src="../assets/lighting%20toran.png" alt=""></div>
+  <div class="light-toran" aria-hidden="true"><svg class="light-string" viewBox="0 0 1200 120" preserveAspectRatio="none"><path class="light-wire" d="M0 8 Q600 162 1200 8"/><path class="light-drops" d="M0 8v16 M100 32v16 M200 51v16 M300 66v16 M400 76v16 M500 83v16 M600 85v16 M700 83v16 M800 76v16 M900 66v16 M1000 51v16 M1100 32v16 M1200 8v16"/><g class="light-bulbs"><circle cx="0" cy="24" r="5"/><circle cx="100" cy="48" r="5"/><circle cx="200" cy="67" r="5"/><circle cx="300" cy="82" r="5"/><circle cx="400" cy="92" r="5"/><circle cx="500" cy="99" r="5"/><circle cx="600" cy="101" r="5"/><circle cx="700" cy="99" r="5"/><circle cx="800" cy="92" r="5"/><circle cx="900" cy="82" r="5"/><circle cx="1000" cy="67" r="5"/><circle cx="1100" cy="48" r="5"/><circle cx="1200" cy="24" r="5"/></g></svg></div>
   <div class="frame"></div>
   <svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true"><g id="mand" fill="none" stroke="currentColor" stroke-width=".6"></g></svg>
   <div class="inner">
-    <p class="sangeet-kicker st" style="--d:.1s"><span>✦</span> Sangeet night <span>✦</span></p>
-    <div class="sound-mark st" style="--d:.25s" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>♫</b></div>
-    <p class="lead st" style="--d:.5s">A night of music, couple dances, celebratory drinks and memories made together.</p>
-    <h1 class="st" style="--d:.8s"><span class="n">Aakruthi <i>&amp;</i> Aashritha</span><span class="c">One night. A thousand reasons to dance.</span><span class="sep">✦</span><span class="n">Shriyaan Reddy</span><span class="c">Let’s celebrate together</span></h1>
-    <div class="hero-sub st" style="--d:1.5s">Music <i>·</i> Couple dances <i>·</i> Drinks</div>
+    <div class="sound-mark st" style="--d:.1s" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>♫</b></div>
+    <p class="lead st" style="--d:.25s">One night. A thousand reasons to dance.</p>
+    <h1 class="starry-title st" style="--d:.4s">Starry Nights</h1>
+    <p class="starry-caption st" style="--d:.5s">The Sangeet</p>
+    <p class="starry-subtitle st" style="--d:.65s">Let’s celebrate together</p>
+    <h1 class="st" style="--d:.8s"><span class="n">Aakruthi, Aashritha</span><span class="sep">&amp;</span><span class="n">Shriyaan</span></h1>
+    <div class="hero-sub st" style="--d:1.5s">Music <i>·</i> Dance <i>·</i> Celebration</div>
   </div>
 </header>
+
+<section class="band" id="events"><div class="wrap">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Celebrations"></div>
+  <div id="evList"></div>
+</div></section>
 
 <section class="band cd center"><svg class="rg a" aria-hidden="true"><use href="#bloom"/></svg><svg class="rg b" aria-hidden="true"><use href="#bloom"/></svg>
   <div class="reveal">
@@ -59,20 +66,14 @@
   </div>
 </section>
 
-<section class="band" id="events"><div class="wrap">
-  <div class="center reveal"><p class="script" style="font-size:clamp(34px,6vw,48px);margin:0;color:var(--gold)">One unforgettable evening</p><h2>Music, dance &amp; celebration</h2><div class="party-divider" aria-hidden="true"><i></i><span>♫</span><i></i></div></div>
-  <div class="tabs" id="tabs" role="tablist" aria-label="Celebrations"></div>
-  <div id="evList"></div>
-</div></section>
-
 <footer class="band">
   <div class="reveal">
-    <div class="record-mark" aria-hidden="true"><span>♫</span></div>
+    <div class="record-mark" aria-hidden="true"><img class="sangeet-symbol" src="../assets/sangeetsymbol.webp" alt=""></div>
     <p class="script" style="font-size:clamp(28px,7.2vw,50px);color:var(--gold);margin:0">Bring your best energy.</p>
     <div class="family-names">
-      <p>M.R.K. Reddy &amp; M. Surya Prabha</p>
-      <p>M. Jagan Mohan Reddy &amp; M. Anusha</p>
-      <p>G. Gopiraviteja &amp; G. Pratyusha</p>
+      <p>M.R.K. Reddy - M. Surya Prabha</p>
+      <p>M. Jagan Mohan Reddy - M. Anusha</p>
+      <p>G. Gopiraviteja - G. Pratyusha</p>
     </div>
     <p style="color:var(--soft);font-size:15px;margin-top:14px">We can’t wait to see you on the dance floor</p>
   </div>
@@ -87,14 +88,18 @@ window.EVENTS = [
   "tab": "Sangeet",
   "short": "24 Dec",
   "name": "Starry Nights",
+  "noTitle": true,
+  "noDate": true,
   "kind": "Sangeet",
   "date": "Thursday, 24 December 2026",
+  "noScene": true,
   "time": "6:00 PM",
+  "timePrefix": "From",
   "ymd": "20261224",
   "st": "1800",
   "en": "2200",
   "place": "Cherukuri Gardens, Rajahmundry",
-  "photo": "../assets/sangeetscen.png",
+  "placePrefix": "At",
   "mapq": "Cherukuri Gardens, Rajahmundry",
   "start": [
    2026,
@@ -174,7 +179,7 @@ regal:()=>{
 };
 return {night: S.sangeet, regal: S.regal}})();
 </script>
-<script src="../assets/invite.js?v=0abe3fcc"></script>
+<script src="../assets/invite.js?v=sangeet-welcome-2"></script>
 <script src="../assets/starlight.js?v=f57d4178"></script>
 </body>
 </html>
