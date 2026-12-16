@@ -126,7 +126,7 @@ html[data-music-default-muted="true"] .hero .amber-details .event-actions {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: 16px;
   max-width: 390px;
   margin: 32px auto 0;
 }
