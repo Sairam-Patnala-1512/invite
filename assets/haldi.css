@@ -202,3 +202,14 @@ html[data-music-default-muted="true"] footer {
     font-size: 19px;
   }
 }
+
+@media (min-width: 1024px) {
+  html[data-music-default-muted="true"] #doors::before,
+  html[data-music-default-muted="true"] #doors::after,
+  html[data-music-default-muted="true"] .hero::before,
+  html[data-music-default-muted="true"] .hero::after {
+    display: none;
+    content: none;
+    background: none;
+  }
+}
