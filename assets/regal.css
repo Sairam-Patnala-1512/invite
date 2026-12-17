@@ -58,6 +58,15 @@
 .invitation h1 {font-size:min(4.38vw,73px);font-weight:500;line-height:1.12}
 .invitation em {color:var(--foil);font-size:.8em}
 .invitation h1 span {display:block;color:var(--foil);margin-top:10px}
+.invitation h1 .join {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  font-size:clamp(24px,2.6vw,42px);
+  margin:clamp(10px,1.6svh,22px) auto;
+}
+.join::before,.join::after {content:"";width:44px;height:1px;background:currentColor;opacity:.65}
 .divide {display:block;width:126px;height:14px;margin:clamp(16px,3svh,36px) auto;color:var(--foil)}
 .when {
   margin:clamp(24px,5svh,54px) auto 0;
@@ -151,7 +160,7 @@ html:has(.arrival[open]) {overflow:hidden}
 .greeting {position:relative}
 .greeting .flower {display:inline-block;width:clamp(100px,10vw,170px)}
 #greeting {
-  font:400 min(10vw,14svh,164px)/1.25 "Great Vibes",cursive;
+  font:400 min(8.5vw,13svh,150px)/1.25 "Great Vibes",cursive;
   color:#efd08d;
   margin:clamp(18px,3svh,36px) auto 10px;
 }
@@ -183,7 +192,7 @@ html:has(.arrival[open]) {overflow:hidden}
   .arrival::backdrop {background:transparent}
 }
 @media(max-width:600px) {
-  #greeting {font-size:13vw}
+  #greeting {font-size:11.5vw}
   .ceremonies {font-size:clamp(22px,6.5vw,32px);max-width:11em}
   .cover {padding:56px 6vw}
 }
