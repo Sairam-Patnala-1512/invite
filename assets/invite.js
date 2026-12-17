@@ -52,7 +52,7 @@ for(let i=0;i<24;i++){s+=`<ellipse rx="14" ry="44" transform="rotate(${i*15}) tr
 for(let i=0;i<12;i++){s+=`<ellipse rx="8" ry="22" transform="rotate(${i*30+15}) translate(0 -24)"/>`;}
 m.innerHTML=s+'<circle r="96"/><circle r="92"/><circle r="10"/>';
 
-const au=$('bg'),mu=$('music'),muteByDefault=document.documentElement.dataset.musicDefaultMuted==='true',musicKey=document.documentElement.dataset.musicKey||(muteByDefault?'inv-music-haldi':'inv-music');let on=true;
+const au=$('bg'),mu=$('music'),muteByDefault=document.documentElement.dataset.musicDefaultMuted==='true',musicKey=document.documentElement.dataset.musicKey||(muteByDefault?'inv-music-muted':'inv-music');let on=true;
 try{if(resetEntry&&!muteByDefault){localStorage.setItem(musicKey,'on')}else{const saved=localStorage.getItem(musicKey);on=saved===null?!muteByDefault:saved==='on'}}catch(e){on=!muteByDefault}
 const paintMusic=()=>{mu.classList.toggle('off',!on);mu.setAttribute('aria-pressed',String(on))};paintMusic();
 const fadeIn=()=>{au.volume=0;let v=0;const iv=setInterval(()=>{v=Math.min(.45,v+.03);au.volume=v;if(v>=.45)clearInterval(iv)},150)};

@@ -38,6 +38,10 @@ html[data-event="regal"] body {
 
 /* Invitation entrance */
 html[data-event="regal"] #doors {
+  /* Everything on the entrance -- arch, stars, seal, date -- is sized from
+     this one width so the composition scales as a single object. */
+  --arch-w: min(560px, 92vw, 54vh);
+  --arch-half-h: calc(var(--arch-w) * .611);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -88,7 +92,7 @@ html[data-event="regal"] #doors .welcome-arch {
   z-index: 3;
   top: 50%;
   left: 50%;
-  width: min(470px, 112vw, 48vh);
+  width: var(--arch-w);
   aspect-ratio: 1800 / 2200;
   translate: -50% -50%;
   background: url("mainevent3.webp") center / contain no-repeat;
@@ -99,8 +103,12 @@ html[data-event="regal"] #doors .welcome-arch {
 
 html[data-event="regal"] #doors .arch-stars {
   position: absolute;
-  top: 2.5%;
+  z-index: 3;
+  /* Ride just above the arch's crown rather than the top of the window, so
+     the stars read as part of the doorway instead of floating alone. */
+  top: calc(50% - var(--arch-half-h) - clamp(26px, 5vh, 54px));
   left: 50%;
+  margin: 0;
   translate: -50% 0;
   color: #f3d686;
   font-size: clamp(16px, 3vw, 22px);
@@ -119,18 +127,20 @@ html[data-event="regal"] #doors.open .welcome-arch {
 /* The arch art has a fixed clear window -- shrink the seal to sit inside it
    rather than spill over the carved border above and the pedestal below. */
 html[data-event="regal"] #doors .seal {
-  top: 53%;
-  width: min(230px, 56vw, 27vh);
+  /* Sits a touch below the arch's centre -- the same spot in the clear
+     window at any size, because both are driven by --arch-w. */
+  top: calc(50% + var(--arch-w) * .0611);
+  width: calc(var(--arch-w) * .489);
   --seal-ink: #e2c477;
   --seal-nm: #f1e6d3;
 }
 html[data-event="regal"] .seal .inv {
-  margin: 0 0 18px;
-  font-size: clamp(22px, 7vw, 30px);
+  margin: 0 0 calc(var(--arch-w) * .038);
+  font-size: clamp(19px, calc(var(--arch-w) * .064), 34px);
 }
 html[data-event="regal"] .seal .ring {
-  width: 150px;
-  height: 150px;
+  width: calc(var(--arch-w) * .319);
+  height: calc(var(--arch-w) * .319);
   background: none;
   box-shadow: none;
   animation: none;
@@ -143,8 +153,8 @@ html[data-event="regal"] .seal .ring .orn-mark {
   filter: drop-shadow(0 6px 16px #09070a88);
 }
 html[data-event="regal"] .seal .nm {
-  margin: 20px 0 0;
-  font-size: clamp(10px, 3.4vw, 13px);
+  margin: calc(var(--arch-w) * .043) 0 0;
+  font-size: clamp(9px, calc(var(--arch-w) * .0277), 15px);
   line-height: 1.4;
 }
 
@@ -181,6 +191,75 @@ html[data-event="regal"] #doors.open .arch-open-btn {
   opacity: 0;
   transform: translate(-50%, 14px);
   pointer-events: none;
+}
+
+/* Two lamps flank the doorway and a third pool of light falls on the floor
+   beneath it. On a wide screen these are what fill the dark -- light rather
+   than ornament, so the arch stays the only loud thing on the screen. */
+html[data-event="regal"] #doors .arch-lamp {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  width: clamp(150px, 17vw, 265px);
+  height: min(90vh, 900px);
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side ellipse, #f0d48c33, #d2a34c1c 42%, transparent 72%);
+  filter: blur(16px);
+  animation: regal-lamp-breathe 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+html[data-event="regal"] #doors .lamp-l { left: clamp(8px, 11vw, 235px); }
+html[data-event="regal"] #doors .lamp-r {
+  right: clamp(8px, 11vw, 235px);
+  animation-delay: -3.1s;
+}
+
+html[data-event="regal"] #doors .arch-ground {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(38px, 11vh, 132px);
+  left: 50%;
+  width: min(900px, 88vw);
+  height: clamp(110px, 19vh, 215px);
+  translate: -50% 0;
+  background: radial-gradient(closest-side ellipse, #e8c47d2b, #b8853c16 46%, transparent 76%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+html[data-event="regal"] #doors .arch-when {
+  position: absolute;
+  z-index: 5;
+  top: calc(50% + var(--arch-half-h) + clamp(14px, 3vh, 34px));
+  left: 50%;
+  margin: 0;
+  translate: -50% 0;
+  color: #dcc38d;
+  font: italic 500 clamp(13px, 1.5vw, 18px)/1.5 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .055em;
+  white-space: nowrap;
+  text-shadow: 0 2px 12px #08070b, 0 0 22px #e8c47d33;
+}
+
+html[data-event="regal"] #doors.open .arch-when {
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+@keyframes regal-lamp-breathe {
+  from { opacity: .7; }
+  to { opacity: 1; }
+}
+
+/* No void to fill on a phone, and no room for it in landscape. */
+@media (max-width: 860px) {
+  html[data-event="regal"] #doors .arch-lamp { display: none; }
+}
+
+@media (max-height: 540px) {
+  html[data-event="regal"] #doors .arch-when { display: none; }
 }
 
 @keyframes arch-star-glow {
@@ -776,6 +855,7 @@ html[data-event="regal"] .modeBtn {
 
 @media (prefers-reduced-motion: reduce) {
   html[data-event="regal"] .royal-scroll span { animation: none; }
+  html[data-event="regal"] #doors .arch-lamp { animation: none; opacity: .88; }
 }
 
 /* Full-page night palette for the Main Event. */
