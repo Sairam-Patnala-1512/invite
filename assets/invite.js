@@ -100,23 +100,60 @@ if (arrival && !location.hash) {
   const palace=document.querySelector('.palace');
   palace.classList.add('entered');
   palace.focus({preventScroll:true});
-  if (!reduce) startAutoScroll(2000);
+  startAutoScroll(2000);
  },{once:true});
 }
 const doors=$('doors');
-const startAutoScroll=(delay=0)=>{
- if(!arrival && document.documentElement.dataset.event!=='amber')return;
- const root=document.documentElement,scroller=document.scrollingElement||root,oldBehavior=root.style.scrollBehavior;
- root.style.scrollBehavior='auto';
- let frame,active=true;
- const stop=()=>{if(!active)return;active=false;cancelAnimationFrame(frame);root.style.scrollBehavior=oldBehavior;['wheel','touchstart','pointerdown','keydown'].forEach(e=>removeEventListener(e,stop))};
- ['wheel','touchstart','pointerdown','keydown'].forEach(e=>addEventListener(e,stop,{once:true,passive:true}));
- const start=performance.now()+delay,from=scroller.scrollTop;
- const duration=arrival ? Math.max(25000,(scroller.scrollHeight-innerHeight)*28) : 45000;
- const step=now=>{if(!active)return;const progress=Math.min(1,Math.max(0,now-start)/duration),height=Math.max(scroller.scrollHeight,document.body.scrollHeight),to=Math.max(0,height-innerHeight);scroller.scrollTop=from+(to-from)*progress;if(progress<1)frame=requestAnimationFrame(step);else stop()};
+// Ease into a steady reading pace and gently decelerate at the footer.
+const startAutoScroll=delay=>{
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ if(motion.matches || document.hidden)return;
+ const scroller=document.scrollingElement || document.documentElement;
+ const controller=new AbortController();
+ const options={passive:true,signal:controller.signal};
+ let frame;
+ const stop=()=>{
+  cancelAnimationFrame(frame);
+  controller.abort();
+ };
+ for(const event of ['wheel','touchstart','pointerdown','keydown','pagehide']){
+  addEventListener(event,stop,options);
+ }
+ motion.addEventListener('change',stop,options);
+ document.addEventListener('visibilitychange',stop,options);
+
+ const start=performance.now()+delay;
+ const from=scroller.scrollTop;
+ const duration=Math.max(25000,(scroller.scrollHeight-innerHeight-from)*28);
+ const ramp=1500;
+ const step=now=>{
+  const elapsed=Math.min(duration,now-start);
+  if(elapsed>0){
+   const distance=scroller.scrollHeight-innerHeight-from;
+   if(distance<=0)return stop();
+   const remaining=duration-elapsed;
+   // Integrated linear velocity ramps keep the speed continuous at both joins.
+   let travel=elapsed-ramp/2;
+   if(elapsed<ramp)travel=elapsed*elapsed/(2*ramp);
+   else if(remaining<ramp)travel=duration-ramp-remaining*remaining/(2*ramp);
+   window.scrollTo({top:from+distance*travel/(duration-ramp),behavior:'instant'});
+  }
+  if(elapsed<duration)frame=requestAnimationFrame(step);
+  else stop();
+ };
  frame=requestAnimationFrame(step);
 };
-const open=()=>{returnToTop();doors.classList.add('open');document.body.classList.add('go');startMusic();setTimeout(()=>{doors.remove();startAutoScroll()},2100);startPetals()};
+const open=()=>{
+ returnToTop();
+ doors.classList.add('open');
+ document.body.classList.add('go');
+ startMusic();
+ const entranceDuration=2100;
+ const readingDelay=Number(doors.dataset.scrollDelay || 0);
+ startAutoScroll(entranceDuration+readingDelay);
+ setTimeout(()=>doors.remove(),entranceDuration);
+ startPetals();
+};
 doors?.addEventListener('click',open,{once:true});
 $('openBtn')?.focus({preventScroll:true});
 

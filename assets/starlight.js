@@ -56,43 +56,6 @@
     requestAnimationFrame(draw);
   };
 
-  const startAutoScroll = () => {
-    const root = document.documentElement;
-    const scroller = document.scrollingElement || root;
-    const oldBehavior = root.style.scrollBehavior;
-    let frame;
-    let active = true;
-    root.style.scrollBehavior = 'auto';
-
-    const stop = () => {
-      if (!active) return;
-      active = false;
-      cancelAnimationFrame(frame);
-      root.style.scrollBehavior = oldBehavior;
-      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(eventName =>
-        removeEventListener(eventName, stop)
-      );
-    };
-    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(eventName =>
-      addEventListener(eventName, stop, { once: true, passive: true })
-    );
-
-    const started = performance.now();
-    const from = scroller.scrollTop;
-    const duration = 45000;
-    const scroll = now => {
-      if (!active) return;
-      const progress = Math.min(1, (now - started) / duration);
-      const pageHeight = Math.max(scroller.scrollHeight, document.body.scrollHeight);
-      const to = Math.max(0, pageHeight - innerHeight);
-      if (to <= from + 1) return stop();
-      scroller.scrollTop = from + (to - from) * progress;
-      if (progress < 1) frame = requestAnimationFrame(scroll);
-      else stop();
-    };
-    frame = requestAnimationFrame(scroll);
-  };
-
   const start = () => {
     if (running || reducedMotion) return;
     running = true;
@@ -104,8 +67,5 @@
     requestAnimationFrame(draw);
   };
 
-  doors.addEventListener('click', () => setTimeout(() => {
-    start();
-    startAutoScroll();
-  }, 2100), { once: true });
+  doors.addEventListener('click', () => setTimeout(start, 2100), { once: true });
 })();
