@@ -28,7 +28,7 @@ html[data-event="regal"] {
   --garland-clapper: #76502c;
   --petals: #e4bd70, #c77c78, #82936e, #fff1d3;
   --petal-tip: #fff9ea;
-  --swag-h: clamp(88px, 12vw, 142px);
+  --swag-h: 0px;
 }
 
 html[data-event="regal"] body {
@@ -83,13 +83,6 @@ html[data-event="regal"] #doors.open::after {
   100% { opacity: 0; transform: scale(2.4); }
 }
 
-html[data-event="regal"] #doors #toran {
-  height: clamp(104px, 13vw, 170px);
-  background: url("mainevent2.webp") repeat-x center top / auto 100%;
-}
-
-html[data-event="regal"] #doors .toran-photo { display: none; }
-
 html[data-event="regal"] #doors .welcome-arch {
   position: absolute;
   z-index: 3;
@@ -123,10 +116,36 @@ html[data-event="regal"] #doors.open .welcome-arch {
   filter: drop-shadow(0 0 48px #f4d786aa);
 }
 
-html[data-event="regal"] #doors.open #toran {
-  opacity: 0;
-  transform: translateY(-16px);
-  transition: opacity .6s ease, transform .9s ease;
+/* The arch art has a fixed clear window -- shrink the seal to sit inside it
+   rather than spill over the carved border above and the pedestal below. */
+html[data-event="regal"] #doors .seal {
+  top: 53%;
+  width: min(230px, 56vw, 27vh);
+  --seal-ink: #e2c477;
+  --seal-nm: #f1e6d3;
+}
+html[data-event="regal"] .seal .inv {
+  margin: 0 0 18px;
+  font-size: clamp(22px, 7vw, 30px);
+}
+html[data-event="regal"] .seal .ring {
+  width: 150px;
+  height: 150px;
+  background: none;
+  box-shadow: none;
+  animation: none;
+}
+html[data-event="regal"] .seal .halo { display: none; }
+html[data-event="regal"] .seal .ring .orn-mark {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px #09070a88);
+}
+html[data-event="regal"] .seal .nm {
+  margin: 20px 0 0;
+  font-size: clamp(10px, 3.4vw, 13px);
+  line-height: 1.4;
 }
 
 html[data-event="regal"] #doors .arch-open-btn {
@@ -173,7 +192,7 @@ html[data-event="regal"] #doors.open .arch-open-btn {
 html[data-event="regal"] .hero {
   display: block;
   min-height: 100svh;
-  padding: calc(var(--swag-h) + clamp(34px, 6vh, 72px)) clamp(22px, 7vw, 104px) clamp(44px, 8vh, 88px);
+  padding: calc(var(--swag-h) + clamp(64px, 11vh, 128px)) clamp(22px, 7vw, 104px) clamp(44px, 8vh, 88px);
   text-align: left;
   overflow: hidden;
   background:
@@ -201,11 +220,6 @@ html[data-event="regal"] .hero::after {
   height: 1px;
   translate: -50% 0;
   background: linear-gradient(90deg, transparent, #aa813e, transparent);
-}
-
-html[data-event="regal"] .hero .swag {
-  z-index: 4;
-  background: url("mainevent2.webp") repeat-x center top / auto 100%;
 }
 
 html[data-event="regal"] .royal-layout {
@@ -347,7 +361,7 @@ html[data-event="regal"] .royal-art {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(390px, 55vw, 620px);
+  min-height: clamp(420px, 60vw, 680px);
   isolation: isolate;
 }
 
@@ -373,8 +387,8 @@ html[data-event="regal"] .royal-portrait {
   position: relative;
   z-index: 1;
   display: block;
-  width: min(100%, 720px);
-  max-height: min(660px, 72svh);
+  width: min(112%, 800px);
+  max-height: min(720px, 78svh);
   object-fit: contain;
   filter: drop-shadow(0 26px 28px #3e2c2228);
 }
@@ -732,11 +746,11 @@ html[data-event="regal"] .modeBtn {
   html[data-event="regal"] .royal-scroll { justify-content: center; margin-top: 23px; }
 
   html[data-event="regal"] .royal-art {
-    min-height: clamp(300px, 86vw, 430px);
+    min-height: clamp(320px, 92vw, 460px);
     margin-top: 2px;
   }
 
-  html[data-event="regal"] .royal-portrait { width: min(100%, 520px); max-height: none; }
+  html[data-event="regal"] .royal-portrait { width: min(112%, 580px); max-height: none; }
   html[data-event="regal"] .royal-art::before { width: min(82%, 390px); }
 
   html[data-event="regal"] .royal-countdown { padding-right: 14px; padding-left: 14px; }
@@ -755,7 +769,7 @@ html[data-event="regal"] .modeBtn {
 
 @media (max-width: 430px) {
   html[data-event="regal"] .royal-name { font-size: clamp(31px, 9vw, 40px); }
-  html[data-event="regal"] .royal-portrait { width: 108%; }
+  html[data-event="regal"] .royal-portrait { width: 118%; }
   html[data-event="regal"] .count { gap: 6px; }
   html[data-event="regal"] .count small { font-size: 8px; letter-spacing: .09em; }
 }
