@@ -7,6 +7,11 @@ source/
 # Each of these folders contains more than one event.
 _archive/
 
+# Full-resolution originals and retired artwork. Nothing here is referenced
+# by a page, so shipping it only cost repo size and deploy time. Kept on
+# disk to re-export from -- assets/ holds only what a page actually loads.
+_source/
+
 .DS_Store
 
 .vercel
