@@ -30,7 +30,9 @@ const hasMap = e => !!(e.mapUrl || e.mapq);
 const eventDetails = e => e.noTitle
  ? `<div class="event-facts">${e.noDate ? '' : `<p><span class="fact-prefix">${e.datePrefix || ''}</span><span class="fact-main">${e.date}</span></p>`}<p><span class="fact-prefix">${e.timePrefix || ''}</span><span class="fact-main">${e.time}</span></p><p><span class="fact-prefix">${e.placePrefix || ''}</span><span class="fact-main">${e.placeDisplay || e.place}</span></p></div><div class="event-actions"><a class="chip-action" href="${cal(e)}" target="_blank" rel="noopener">Add to calendar</a>${hasMap(e) ? `<a class="chip-action" href="${map(e)}" target="_blank" rel="noopener">View location</a>` : ''}</div>`
  : `<div class="info">${e.noDate ? '' : `<div class="chip"><small>Date</small>${e.date}<a class="chip-action" href="${cal(e)}" target="_blank" rel="noopener">+ Add to calendar</a></div>`}<div class="chip"><small>Time</small>${e.time}</div><div class="chip"><small>Venue</small>${e.place}${hasMap(e) ? `<a class="chip-action" href="${map(e)}" target="_blank" rel="noopener">View location &rarr;</a>` : ''}</div></div>`;
-const panel = (e, i) => `<article class="ev t-${e.theme}" id="p-${e.theme}"${multi ? ` role="tabpanel" aria-labelledby="t-${e.theme}"` : ''}${i ? ' hidden' : ''}>${e.noScene ? '' : e.photo ? `<img class="scene" src="${e.photo}" alt="" loading="lazy">` : `<svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${window.SCENES[e.theme]()}</svg>`}<div class="body">${e.noTitle ? '' : `<p class="tag">${e.date}</p><h3>${e.name}</h3><p class="kind">${e.kindHtml || e.kind}</p>`}${eventDetails(e)}</div></article>`;
+const panel = (e, i) => document.documentElement.dataset.event==='regal'
+ ? eventDetails(e)
+ : `<article class="ev t-${e.theme}" id="p-${e.theme}"${multi ? ` role="tabpanel" aria-labelledby="t-${e.theme}"` : ''}${i ? ' hidden' : ''}>${e.noScene ? '' : e.photo ? `<img class="scene" src="${e.photo}" alt="" loading="lazy">` : `<svg class="scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${window.SCENES[e.theme]()}</svg>`}<div class="body">${e.noTitle ? '' : `<p class="tag">${e.date}</p><h3>${e.name}</h3><p class="kind">${e.kindHtml || e.kind}</p>`}${eventDetails(e)}</div></article>`;
 $('evList').innerHTML = EVENTS.map(panel).join('');
 
 const tabs = $('tabs');
@@ -50,19 +52,24 @@ if (multi) {
 const m=$('mand');let s='';
 for(let i=0;i<24;i++){s+=`<ellipse rx="14" ry="44" transform="rotate(${i*15}) translate(0 -48)"/>`;}
 for(let i=0;i<12;i++){s+=`<ellipse rx="8" ry="22" transform="rotate(${i*30+15}) translate(0 -24)"/>`;}
-m.innerHTML=s+'<circle r="96"/><circle r="92"/><circle r="10"/>';
+if(m)m.innerHTML=s+'<circle r="96"/><circle r="92"/><circle r="10"/>';
 
 const au=$('bg'),mu=$('music'),muteByDefault=document.documentElement.dataset.musicDefaultMuted==='true',musicKey=document.documentElement.dataset.musicKey||(muteByDefault?'inv-music-muted':'inv-music');let on=true;
 try{if(resetEntry&&!muteByDefault){localStorage.setItem(musicKey,'on')}else{const saved=localStorage.getItem(musicKey);on=saved===null?!muteByDefault:saved==='on'}}catch(e){on=!muteByDefault}
-const paintMusic=()=>{mu.classList.toggle('off',!on);mu.setAttribute('aria-pressed',String(on))};paintMusic();
+const paintMusic=()=>{mu.classList.toggle('off',!on);mu.setAttribute('aria-pressed',String(on))};
+if (!$('doors')) on=false;
+paintMusic();
 const fadeIn=()=>{au.volume=0;let v=0;const iv=setInterval(()=>{v=Math.min(.45,v+.03);au.volume=v;if(v>=.45)clearInterval(iv)},150)};
 const startMusic=()=>{if(on)au.play().then(fadeIn).catch(()=>{})};
-mu.addEventListener('click',()=>{on=!on;try{localStorage.setItem(musicKey,on?'on':'off')}catch(e){}paintMusic();if(on){au.volume=.45;au.play().catch(()=>{})}else au.pause()});
+mu.addEventListener('click',()=>{on=!on;if(document.documentElement.dataset.event!=='regal')try{localStorage.setItem(musicKey,on?'on':'off')}catch(e){}paintMusic();if(on){au.volume=.45;au.play().catch(()=>{})}else au.pause()});
 au.addEventListener('error',()=>{mu.hidden=true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(on&&au.currentTime>0)au.play().catch(()=>{})});
 
-const target=new Date(...E.start),pad=n=>String(n).padStart(2,'0');
+const target=E.theme==='regal'
+ ? new Date(Date.UTC(...E.start)-330*60000) // Venue time is UTC+05:30.
+ : new Date(...E.start),pad=n=>String(n).padStart(2,'0');
 const tick=()=>{const t=Math.max(0,(target-new Date())/1000|0);
+ if (!t && $('count').closest('.countdown')) { $('count').parentElement.hidden=true; return; }
  $('count').innerHTML=[[t/86400|0,'Days'],[(t%86400)/3600|0,'Hours'],[(t%3600)/60|0,'Minutes'],[t%60,'Seconds']].map(([v,l])=>`<div><b>${l==='Days'?v:pad(v)}</b><small>${l}</small></div>`).join('')};
 tick();const clock=setInterval(tick,1000);
 
@@ -84,22 +91,34 @@ if($('toran')&&$('swag')&&!document.getElementById('toranPhoto')){$('toran').inn
 const sparkle=(host,n)=>{for(let i=0;i<n;i++){const s=document.createElement('i');s.className='sp tw';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;transform:scale(${.5+Math.random()})`;host.appendChild(s)}};
 document.querySelectorAll('#doors .d').forEach(d=>sparkle(d,22));
 const sparkN=parseInt(tok('--spark-n','0'),10)||0;
-if(sparkN)sparkle(document.querySelector('.hero'),sparkN);
+if(sparkN&&document.querySelector('.hero'))sparkle(document.querySelector('.hero'),sparkN);
+const arrival=document.querySelector('.arrival');
+if (arrival && !location.hash) {
+ arrival.showModal();
+ arrival.addEventListener('close',()=>{
+  window.scrollTo({top:0,behavior:'instant'});
+  const palace=document.querySelector('.palace');
+  palace.classList.add('entered');
+  palace.focus({preventScroll:true});
+  if (!reduce) startAutoScroll(2000);
+ },{once:true});
+}
 const doors=$('doors');
-const startAutoScroll=()=>{
- if(document.documentElement.dataset.event!=='amber')return;
+const startAutoScroll=(delay=0)=>{
+ if(!arrival && document.documentElement.dataset.event!=='amber')return;
  const root=document.documentElement,scroller=document.scrollingElement||root,oldBehavior=root.style.scrollBehavior;
  root.style.scrollBehavior='auto';
  let frame,active=true;
  const stop=()=>{if(!active)return;active=false;cancelAnimationFrame(frame);root.style.scrollBehavior=oldBehavior;['wheel','touchstart','pointerdown','keydown'].forEach(e=>removeEventListener(e,stop))};
  ['wheel','touchstart','pointerdown','keydown'].forEach(e=>addEventListener(e,stop,{once:true,passive:true}));
- const start=performance.now(),from=scroller.scrollTop,duration=45000;
- const step=now=>{if(!active)return;const progress=Math.min(1,(now-start)/duration),height=Math.max(scroller.scrollHeight,document.body.scrollHeight),to=Math.max(0,height-innerHeight);scroller.scrollTop=from+(to-from)*progress;if(progress<1)frame=requestAnimationFrame(step);else stop()};
+ const start=performance.now()+delay,from=scroller.scrollTop;
+ const duration=arrival ? Math.max(25000,(scroller.scrollHeight-innerHeight)*28) : 45000;
+ const step=now=>{if(!active)return;const progress=Math.min(1,Math.max(0,now-start)/duration),height=Math.max(scroller.scrollHeight,document.body.scrollHeight),to=Math.max(0,height-innerHeight);scroller.scrollTop=from+(to-from)*progress;if(progress<1)frame=requestAnimationFrame(step);else stop()};
  frame=requestAnimationFrame(step);
 };
 const open=()=>{returnToTop();doors.classList.add('open');document.body.classList.add('go');startMusic();setTimeout(()=>{doors.remove();startAutoScroll()},2100);startPetals()};
-doors.addEventListener('click',open,{once:true});
-$('openBtn').focus({preventScroll:true});
+doors?.addEventListener('click',open,{once:true});
+$('openBtn')?.focus({preventScroll:true});
 
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
@@ -117,5 +136,88 @@ function startPetals(){if(reduce)return;size();addEventListener('resize',size);c
   else{const g=cx.createLinearGradient(0,-p.r,0,p.r);g.addColorStop(0,tipCol);g.addColorStop(1,p.c);cx.fillStyle=g;cx.beginPath();cx.moveTo(0,-p.r);cx.bezierCurveTo(p.r*.9,-p.r*.4,p.r*.6,p.r*.8,0,p.r);cx.bezierCurveTo(-p.r*.6,p.r*.8,-p.r*.9,-p.r*.4,0,-p.r);cx.fill()}
   cx.restore()}
   requestAnimationFrame(step)};step()}
+
+// The main invitation uses the shared overlay for drifting gold dust and glints.
+if (arrival) {
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const makeLight=star=>{
+  const sprite=document.createElement('canvas');
+  sprite.width=sprite.height=64;
+  const brush=sprite.getContext('2d');
+  brush.translate(32,32);
+  const glow=brush.createRadialGradient(0,0,0,0,0,32);
+  glow.addColorStop(0,'#fff4ce');
+  glow.addColorStop(.18,'#edbd65aa');
+  glow.addColorStop(1,'#edbd6500');
+  brush.fillStyle=glow;
+  brush.fillRect(-32,-32,64,64);
+  brush.fillStyle=tok('--silk','#f8edd9');
+  brush.beginPath();
+  if(star){
+   brush.moveTo(0,-32);
+   for(let i=0;i<4;i++){
+    brush.quadraticCurveTo(2,-2,32,0);
+    brush.rotate(Math.PI/2);
+   }
+  } else brush.arc(0,0,7,0,Math.PI*2);
+  brush.fill();
+  return sprite;
+ };
+ const lights=[makeLight(false),makeLight(true)];
+ const portrait=document.querySelector('.portrait');
+ let flecks=[],frame,last=0;
+ const resizeGold=()=>{
+  const scale=Math.min(devicePixelRatio,2);
+  cv.width=innerWidth*scale;
+  cv.height=innerHeight*scale;
+  cv.style.width=innerWidth+'px';
+  cv.style.height=innerHeight+'px';
+  cx.scale(scale,scale);
+  const n=Math.min(120,Math.max(34,Math.round(innerWidth*innerHeight/13000)));
+  flecks=Array.from({length:n},(_,i)=>({
+   x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+   speed:14+Math.random()*26,phase:Math.random()*Math.PI*2,
+   rate:1.7+Math.random()*2,radius:(i%4 ? 2 : 5)+Math.random()*4,
+   star:i%4===0
+  }));
+ };
+ const drawGold=now=>{
+  frame=requestAnimationFrame(drawGold);
+  if(now-last<30)return;
+  const dt=Math.min(.08,(now-last)/1000);
+  last=now;
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  // Fade the shower around the arch as it moves through the viewport.
+  const box=portrait.getBoundingClientRect();
+  const centerX=box.left+box.width/2, centerY=box.top+box.height/2;
+  const halfArt=Math.min(box.width*0.75,box.height)/2;
+  for(const f of flecks){
+   f.y+=dt*f.speed;
+   if(f.y>innerHeight+12){f.y=-12;f.x=Math.random()*innerWidth}
+   const x=f.x+18*Math.sin(f.phase+now*.0008);
+   const pulse=(1+Math.sin(f.phase+now*.001*f.rate))/2;
+   const r=f.radius*(.65+.55*pulse);
+   const distance=Math.max(Math.abs(x-centerX),Math.abs(f.y-centerY))-halfArt;
+   if(distance<=12)continue;
+   cx.globalAlpha=(.16+.82*pulse*pulse)*Math.min(1,(distance-12)/48);
+   cx.drawImage(lights[+f.star],x-r,f.y-r,2*r,2*r);
+  }
+ };
+ const syncGold=()=>{
+  cancelAnimationFrame(frame);
+  removeEventListener('resize',resizeGold);
+  if(motion.matches || arrival.open || document.hidden){
+   cx.clearRect(0,0,cv.width,cv.height);
+   return;
+  }
+  resizeGold();
+  addEventListener('resize',resizeGold);
+  frame=requestAnimationFrame(drawGold);
+ };
+ arrival.addEventListener('close',syncGold,{once:true});
+ motion.addEventListener('change',syncGold);
+ document.addEventListener('visibilitychange',syncGold);
+ syncGold();
+}
 
 }
